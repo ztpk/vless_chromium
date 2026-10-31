@@ -33,6 +33,38 @@ jobs:
           GOOS=windows go vet ./...
           GOOS=darwin go vet ./...
           go test ./...
+      - name: Upload the extension (load it unpacked from this folder)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vless-chromium-extension
+          path: extension/
+
+  # Ready-to-run helper binaries for every push / PR (Actions → run → Artifacts),
+  # so the extension can be tried without cutting a release.
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [windows/amd64, windows/arm64, darwin/amd64, darwin/arm64, linux/amd64, linux/arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: host/go.mod
+          cache-dependency-path: host/go.sum
+      - run: scripts/build.sh ${{ matrix.target }}
+      - id: name
+        env:
+          TARGET: ${{ matrix.target }}
+        run: echo "name=vless-chromium-host-${TARGET/\//-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: dist/vless-chromium-host-*
 
   e2e:
     runs-on: ubuntu-latest
