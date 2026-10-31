@@ -1,0 +1,938 @@
+{
+  "extName": {
+    "message": "VLESS Chromium — прокси VLESS / REALITY"
+  },
+  "extDescription": {
+    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks и Hysteria2 прямо в браузере через локальный помощник на Xray-core. Подписки, маршрутизация, пинг."
+  },
+  "cmdToggle": {
+    "message": "Подключить / отключить"
+  },
+  "statusConnected": {
+    "message": "Подключено"
+  },
+  "statusDisconnected": {
+    "message": "Не подключено"
+  },
+  "statusConnecting": {
+    "message": "Подключение…"
+  },
+  "statusReconnecting": {
+    "message": "Переподключение…"
+  },
+  "statusError": {
+    "message": "Ошибка"
+  },
+  "connect": {
+    "message": "Подключить"
+  },
+  "disconnect": {
+    "message": "Отключить"
+  },
+  "notifyErrorTitle": {
+    "message": "VLESS Chromium: ошибка"
+  },
+  "errHostMissing": {
+    "message": "Не установлен помощник (native host). Он запускает Xray-core — сам браузер этого не умеет."
+  },
+  "warnProxyConflict": {
+    "message": "Прокси браузера контролирует другое расширение. Отключите его, иначе настройки этого расширения не действуют."
+  },
+  "warnProxyPolicy": {
+    "message": "Настройки прокси заблокированы политикой браузера."
+  },
+  "errGeoUnknown": {
+    "message": "Нет адреса загрузки для $1"
+  },
+  "errGeoFailed": {
+    "message": "Не удалось скачать geo-файлы: $1"
+  },
+  "errNoServer": {
+    "message": "Сначала добавьте сервер"
+  },
+  "errNothingToImport": {
+    "message": "Поддерживаемые ссылки не найдены"
+  },
+  "errBadUrl": {
+    "message": "Введите http(s) адрес подписки"
+  },
+  "errEmptySubscription": {
+    "message": "В подписке нет поддерживаемых серверов"
+  },
+  "errBadBackup": {
+    "message": "Это не файл резервной копии VLESS Chromium"
+  },
+  "menuSiteProxy": {
+    "message": "Всегда открывать этот сайт через прокси"
+  },
+  "menuSiteDirect": {
+    "message": "Не проксировать этот сайт (напрямую)"
+  },
+  "menuSiteAuto": {
+    "message": "Для этого сайта — по правилам маршрутизации"
+  },
+  "menuScanQr": {
+    "message": "Сканировать QR-код на странице"
+  },
+  "menuToggle": {
+    "message": "Подключить / отключить"
+  },
+  "menuPingAll": {
+    "message": "Проверить все серверы"
+  },
+  "menuUpdateSubs": {
+    "message": "Обновить подписки"
+  },
+  "qrImported": {
+    "message": "Импортировано из QR: $1"
+  },
+  "qrNothing": {
+    "message": "QR-код с конфигурацией не найден"
+  },
+  "pingTimeout": {
+    "message": "таймаут"
+  },
+  "pingFail": {
+    "message": "ошибка"
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "never": {
+    "message": "никогда"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "confirmTitle": {
+    "message": "Подтверждение"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "routingMode": {
+    "message": "Маршрутизация"
+  },
+  "modeGlobalShort": {
+    "message": "Всё"
+  },
+  "modeBypassRuShort": {
+    "message": "Кроме РФ"
+  },
+  "modeBlockedRuShort": {
+    "message": "Блок."
+  },
+  "modeCustomShort": {
+    "message": "Свои"
+  },
+  "siteAuto": {
+    "message": "По правилам"
+  },
+  "siteProxy": {
+    "message": "Прокси"
+  },
+  "siteDirect": {
+    "message": "Напрямую"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "servers": {
+    "message": "Серверы"
+  },
+  "importClipboard": {
+    "message": "Импорт из буфера"
+  },
+  "scanQrTab": {
+    "message": "Сканировать QR-код на текущей вкладке"
+  },
+  "sortByPing": {
+    "message": "Сортировать по пингу"
+  },
+  "pingAll": {
+    "message": "Проверить все"
+  },
+  "searchServers": {
+    "message": "Поиск серверов"
+  },
+  "noServers": {
+    "message": "Серверов пока нет"
+  },
+  "openManager": {
+    "message": "Открыть менеджер"
+  },
+  "installHelper": {
+    "message": "Установить помощник"
+  },
+  "addServer": {
+    "message": "Добавить сервер"
+  },
+  "geoDownloading": {
+    "message": "Загружаются файлы geoip/geosite…"
+  },
+  "chooseServer": {
+    "message": "Выберите сервер"
+  },
+  "noServersShort": {
+    "message": "Нет серверов — добавьте"
+  },
+  "manualServers": {
+    "message": "Добавленные вручную"
+  },
+  "clipboardEmpty": {
+    "message": "Буфер обмена пуст"
+  },
+  "importedN": {
+    "message": "Импортировано: $1"
+  },
+  "siteRuleSaved": {
+    "message": "Правило для сайта сохранено"
+  },
+  "navServers": {
+    "message": "Серверы"
+  },
+  "navSubscriptions": {
+    "message": "Подписки"
+  },
+  "navRouting": {
+    "message": "Маршрутизация"
+  },
+  "navSettings": {
+    "message": "Настройки"
+  },
+  "navLogs": {
+    "message": "Логи"
+  },
+  "navHost": {
+    "message": "Помощник"
+  },
+  "navBackup": {
+    "message": "Резервная копия"
+  },
+  "import": {
+    "message": "Импорт"
+  },
+  "qrFromImage": {
+    "message": "QR из картинки"
+  },
+  "addManually": {
+    "message": "Добавить вручную"
+  },
+  "pingReal": {
+    "message": "Реальная задержка"
+  },
+  "pingTcp": {
+    "message": "TCP-пинг"
+  },
+  "selectFastest": {
+    "message": "Выбрать быстрейший"
+  },
+  "deleteSelected": {
+    "message": "Удалить выбранные"
+  },
+  "noServersHint": {
+    "message": "Вставьте ссылки vless:// или адрес подписки через «Импорт», отсканируйте QR-код или добавьте сервер вручную."
+  },
+  "updateAll": {
+    "message": "Обновить все"
+  },
+  "subscriptionUrlPlaceholder": {
+    "message": "Адрес подписки (https://…)"
+  },
+  "subscriptionNameOptional": {
+    "message": "Название (необязательно)"
+  },
+  "add": {
+    "message": "Добавить"
+  },
+  "modeGlobal": {
+    "message": "Всё через прокси"
+  },
+  "modeGlobalDesc": {
+    "message": "Весь трафик браузера идёт через сервер, кроме локальных адресов и списка «не проксировать»."
+  },
+  "modeBypassRu": {
+    "message": "Всё, кроме РФ"
+  },
+  "modeBypassRuDesc": {
+    "message": "Российские сайты и IP (geosite:category-ru, .ru/.рф, geoip:ru) — напрямую, всё остальное через прокси."
+  },
+  "modeBlockedRu": {
+    "message": "Только заблокированное"
+  },
+  "modeBlockedRuDesc": {
+    "message": "Через прокси идут только сайты, заблокированные в РФ (geosite:ru-blocked, geoip:ru-blocked), остальное — напрямую."
+  },
+  "modeCustom": {
+    "message": "Свои правила"
+  },
+  "modeCustomDesc": {
+    "message": "Только ваши списки и правила ниже и выбранный маршрут по умолчанию."
+  },
+  "bypassLan": {
+    "message": "Не проксировать локальную сеть"
+  },
+  "bypassLanHint": {
+    "message": "localhost, 192.168.x.x, 10.x.x.x, *.local, *.lan — напрямую"
+  },
+  "blockAds": {
+    "message": "Блокировать рекламу"
+  },
+  "blockAdsHint": {
+    "message": "Использует geosite:category-ads-all"
+  },
+  "customDefault": {
+    "message": "Маршрут по умолчанию"
+  },
+  "customDefaultHint": {
+    "message": "Куда идёт трафик, не попавший ни под одно правило"
+  },
+  "outProxy": {
+    "message": "Прокси"
+  },
+  "outDirect": {
+    "message": "Напрямую"
+  },
+  "outBlock": {
+    "message": "Блокировать"
+  },
+  "domainStrategy": {
+    "message": "Стратегия доменов"
+  },
+  "domainStrategyHint": {
+    "message": "«Авто» резолвит домены только когда нужны IP-правила (geoip)"
+  },
+  "auto": {
+    "message": "Авто"
+  },
+  "proxyDomains": {
+    "message": "Всегда через прокси"
+  },
+  "proxyDomainsHint": {
+    "message": "По одному в строке: example.com (с поддоменами), full:, keyword:, regexp:, geosite:, IP/CIDR, geoip:"
+  },
+  "bypassDomains": {
+    "message": "Никогда через прокси"
+  },
+  "bypassDomainsHint": {
+    "message": "Эти сайты открываются напрямую, полностью минуя Xray"
+  },
+  "blockDomains": {
+    "message": "Блокировать"
+  },
+  "blockDomainsHint": {
+    "message": "Соединения с этими адресами обрываются"
+  },
+  "customRules": {
+    "message": "Свои правила"
+  },
+  "addRule": {
+    "message": "Добавить правило"
+  },
+  "customRulesHint": {
+    "message": "Правила проверяются сверху вниз до пресета; срабатывает первое совпадение."
+  },
+  "geoFiles": {
+    "message": "Geo-файлы"
+  },
+  "geoUpdate": {
+    "message": "Обновить"
+  },
+  "geoFilesHint": {
+    "message": "geoip.dat / geosite.dat нужны для пресетов «кроме РФ», «только заблокированное», блокировки рекламы и записей geosite:/geoip:. Скачиваются автоматически."
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "filter": {
+    "message": "Фильтр"
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "resume": {
+    "message": "Продолжить"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "clear": {
+    "message": "Очистить"
+  },
+  "checkAgain": {
+    "message": "Проверить снова"
+  },
+  "welcomeTitle": {
+    "message": "Добро пожаловать! Остался один шаг:"
+  },
+  "welcomeText": {
+    "message": "установите небольшой помощник ниже, затем добавьте сервер (ссылку vless:// или подписку) и нажмите «Подключить»."
+  },
+  "hostWhyTitle": {
+    "message": "Зачем нужен помощник?"
+  },
+  "hostWhy": {
+    "message": "Расширения браузера не могут открывать «сырые» сетевые соединения, поэтому VLESS/REALITY (uTLS-отпечатки, X25519) нельзя реализовать внутри браузера. Помощник содержит официальный Xray-core, запускается только по запросу расширения и поднимает локальный SOCKS5-прокси на 127.0.0.1. Когда браузер закрыт, он не работает."
+  },
+  "hostInstallTitle": {
+    "message": "Установка"
+  },
+  "hostStep1": {
+    "message": "Скачайте помощник для своей системы:"
+  },
+  "hostStep2Win": {
+    "message": "Запустите $1 — он сам установится и зарегистрируется в Chrome, Edge, Brave, Яндекс, Vivaldi, Opera."
+  },
+  "hostStep2WinId": {
+    "message": "Выполните команду в cmd (у этого расширения нестандартный ID):"
+  },
+  "hostStep2Unix": {
+    "message": "Выполните в терминале (файл $1):"
+  },
+  "hostStep3": {
+    "message": "Нажмите «Проверить снова» (если не находится — перезапустите браузер)."
+  },
+  "hostMacIntel": {
+    "message": "Mac на Intel: используйте файл darwin-amd64."
+  },
+  "extensionId": {
+    "message": "ID расширения"
+  },
+  "hostInstalled": {
+    "message": "Помощник установлен"
+  },
+  "hostNotInstalled": {
+    "message": "Помощник не установлен"
+  },
+  "hostVersion": {
+    "message": "Версия помощника"
+  },
+  "platform": {
+    "message": "Платформа"
+  },
+  "dataFolder": {
+    "message": "Папка данных"
+  },
+  "backupHint": {
+    "message": "Сохраняет серверы, подписки, маршрутизацию и настройки в JSON-файл. В файле ваши ключи — не передавайте его посторонним."
+  },
+  "exportBackup": {
+    "message": "Экспорт"
+  },
+  "importBackup": {
+    "message": "Восстановить"
+  },
+  "confirmRestore": {
+    "message": "Заменить все текущие серверы, подписки и настройки данными из копии?"
+  },
+  "exportLinks": {
+    "message": "Ссылки для других клиентов"
+  },
+  "exportLinksHint": {
+    "message": "Копирует все серверы в виде ссылок vless:// / vmess:// / trojan:// … (совместимо с v2rayN, v2rayNG, v2RayTun, Hiddify, Happ)."
+  },
+  "copyAllLinks": {
+    "message": "Скопировать все ссылки"
+  },
+  "selectAll": {
+    "message": "Выбрать все"
+  },
+  "ping": {
+    "message": "Проверить"
+  },
+  "update": {
+    "message": "Обновить"
+  },
+  "connectTo": {
+    "message": "Подключиться к этому серверу"
+  },
+  "edit": {
+    "message": "Изменить"
+  },
+  "share": {
+    "message": "Поделиться"
+  },
+  "showConfig": {
+    "message": "Конфиг Xray"
+  },
+  "duplicate": {
+    "message": "Дублировать"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "confirmDeleteServers": {
+    "message": "Удалить серверов: $1?"
+  },
+  "deleted": {
+    "message": "Удалено"
+  },
+  "subscriptionAdded": {
+    "message": "Подписка добавлена, серверов: $1"
+  },
+  "importErrors": {
+    "message": "Пропущено строк: $1"
+  },
+  "importPreview": {
+    "message": "Распознано: $1, ошибок: $2"
+  },
+  "importHint": {
+    "message": "Вставьте ссылки (vless://, vmess://, trojan://, ss://, hysteria2://), base64-список, JSON Xray или адрес подписки."
+  },
+  "secGeneral": {
+    "message": "Основное"
+  },
+  "secTransport": {
+    "message": "Транспорт"
+  },
+  "secSecurity": {
+    "message": "Безопасность"
+  },
+  "fieldName": {
+    "message": "Название"
+  },
+  "fieldProtocol": {
+    "message": "Протокол"
+  },
+  "fieldAddress": {
+    "message": "Адрес"
+  },
+  "fieldPort": {
+    "message": "Порт"
+  },
+  "fieldUuid": {
+    "message": "UUID (id)"
+  },
+  "fieldFlow": {
+    "message": "Flow"
+  },
+  "fieldEncryption": {
+    "message": "Шифрование (encryption)"
+  },
+  "fieldCipher": {
+    "message": "Шифр"
+  },
+  "fieldAlterId": {
+    "message": "alterId"
+  },
+  "fieldPassword": {
+    "message": "Пароль"
+  },
+  "fieldMethod": {
+    "message": "Метод"
+  },
+  "fieldAuth": {
+    "message": "Пароль (auth)"
+  },
+  "fieldObfs": {
+    "message": "Обфускация"
+  },
+  "fieldObfsPassword": {
+    "message": "Пароль обфускации"
+  },
+  "fieldCustomConfig": {
+    "message": "JSON Xray"
+  },
+  "customConfigHint": {
+    "message": "Полный конфиг Xray (inbounds заменяются на inbounds расширения) или один объект outbound."
+  },
+  "fieldNetwork": {
+    "message": "Сеть (type)"
+  },
+  "fieldHeaderType": {
+    "message": "Тип заголовка"
+  },
+  "fieldHost": {
+    "message": "Host"
+  },
+  "fieldPath": {
+    "message": "Путь (path)"
+  },
+  "fieldServiceName": {
+    "message": "serviceName"
+  },
+  "fieldGrpcMode": {
+    "message": "Режим gRPC"
+  },
+  "fieldAuthority": {
+    "message": "authority"
+  },
+  "fieldXhttpMode": {
+    "message": "Режим XHTTP"
+  },
+  "fieldXhttpExtra": {
+    "message": "XHTTP extra (JSON)"
+  },
+  "fieldSeed": {
+    "message": "Seed"
+  },
+  "fieldSecurity": {
+    "message": "Безопасность (security)"
+  },
+  "fieldSni": {
+    "message": "SNI (serverName)"
+  },
+  "fieldFingerprint": {
+    "message": "Отпечаток (fp)"
+  },
+  "fieldPublicKey": {
+    "message": "Публичный ключ (pbk)"
+  },
+  "fieldShortId": {
+    "message": "Short ID (sid)"
+  },
+  "fieldSpiderX": {
+    "message": "SpiderX (spx)"
+  },
+  "fieldMldsa65": {
+    "message": "Ключ проверки ML-DSA-65 (pqv)"
+  },
+  "fieldAlpn": {
+    "message": "ALPN"
+  },
+  "fieldPinned": {
+    "message": "SHA-256 сертификата (pcs)"
+  },
+  "fieldPinnedHint": {
+    "message": "Замена удалённого «allowInsecure» для самоподписанных сертификатов"
+  },
+  "fieldVerifyName": {
+    "message": "Проверять сертификат по имени (vcn)"
+  },
+  "fieldEch": {
+    "message": "ECH config list"
+  },
+  "editServer": {
+    "message": "Изменить сервер"
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "unsaved": {
+    "message": "Есть несохранённые изменения"
+  },
+  "copyLink": {
+    "message": "Скопировать ссылку"
+  },
+  "qrUnavailable": {
+    "message": "QR-код недоступен"
+  },
+  "pingFirst": {
+    "message": "Сначала проверьте серверы"
+  },
+  "selected": {
+    "message": "Выбран"
+  },
+  "updating": {
+    "message": "Обновление…"
+  },
+  "subscriptionUpdated": {
+    "message": "«$1» обновлена: серверов $2"
+  },
+  "noSubscriptions": {
+    "message": "Подписок нет. Добавьте адрес подписки вашего провайдера выше."
+  },
+  "serversCount": {
+    "message": "Серверов"
+  },
+  "updated": {
+    "message": "Обновлено"
+  },
+  "traffic": {
+    "message": "Трафик"
+  },
+  "expires": {
+    "message": "Действует до"
+  },
+  "autoUpdate": {
+    "message": "Автообновление"
+  },
+  "everyNHours": {
+    "message": "каждые $1 ч"
+  },
+  "off": {
+    "message": "выкл."
+  },
+  "lastError": {
+    "message": "Последняя ошибка"
+  },
+  "support": {
+    "message": "Поддержка"
+  },
+  "website": {
+    "message": "Сайт"
+  },
+  "confirmDeleteSub": {
+    "message": "Удалить подписку «$1» и её серверы?"
+  },
+  "editSubscription": {
+    "message": "Изменить подписку"
+  },
+  "uaHint": {
+    "message": "Некоторые провайдеры отдают разный формат в зависимости от клиента"
+  },
+  "intervalHours": {
+    "message": "Интервал обновления, ч"
+  },
+  "intervalHint": {
+    "message": "0 — как советует провайдер (или 12 ч)"
+  },
+  "updateFailed": {
+    "message": "Ошибка обновления"
+  },
+  "done": {
+    "message": "Готово"
+  },
+  "noRules": {
+    "message": "Своих правил нет"
+  },
+  "ruleName": {
+    "message": "Название правила"
+  },
+  "any": {
+    "message": "Любая"
+  },
+  "moveUp": {
+    "message": "Выше"
+  },
+  "moveDown": {
+    "message": "Ниже"
+  },
+  "ruleDomains": {
+    "message": "Домены"
+  },
+  "ruleIps": {
+    "message": "IP / CIDR / geoip"
+  },
+  "rulePort": {
+    "message": "Порт"
+  },
+  "ruleNetwork": {
+    "message": "Сеть"
+  },
+  "geoSource": {
+    "message": "Источник"
+  },
+  "geoNone": {
+    "message": "Ещё не скачаны (загрузятся, когда понадобятся)"
+  },
+  "secConnection": {
+    "message": "Подключение"
+  },
+  "secBehavior": {
+    "message": "Поведение"
+  },
+  "secPrivacy": {
+    "message": "Защита от утечек"
+  },
+  "secTesting": {
+    "message": "Проверка серверов"
+  },
+  "secMux": {
+    "message": "Мультиплексирование (Mux)"
+  },
+  "secFragment": {
+    "message": "Фрагментация TLS"
+  },
+  "secDns": {
+    "message": "DNS"
+  },
+  "secSubscriptions": {
+    "message": "Подписки"
+  },
+  "secGeo": {
+    "message": "Geo-файлы"
+  },
+  "secLogs": {
+    "message": "Журнал"
+  },
+  "set_socksPort": {
+    "message": "Локальный порт SOCKS5"
+  },
+  "set_socksPort_hint": {
+    "message": "Браузер подключается к Xray на 127.0.0.1 по этому порту"
+  },
+  "set_httpPort": {
+    "message": "Порт локального HTTP-прокси"
+  },
+  "set_httpPort_hint": {
+    "message": "0 — выкл. Позволяет другим программам пользоваться туннелем, пока открыт браузер"
+  },
+  "set_allowLan": {
+    "message": "Разрешить подключения из локальной сети"
+  },
+  "set_allowLan_hint": {
+    "message": "Слушать 0.0.0.0, чтобы другие устройства могли использовать прокси"
+  },
+  "set_udp": {
+    "message": "UDP через SOCKS"
+  },
+  "set_sniffing": {
+    "message": "Сниффинг"
+  },
+  "set_sniffing_hint": {
+    "message": "Определять домены в TLS/HTTP/QUIC для маршрутизации"
+  },
+  "set_autoConnect": {
+    "message": "Подключаться при запуске браузера"
+  },
+  "set_autoConnect_hint": {
+    "message": "Если подключение было включено при закрытии браузера"
+  },
+  "set_autoReconnect": {
+    "message": "Переподключаться автоматически"
+  },
+  "set_killSwitch": {
+    "message": "Kill switch"
+  },
+  "set_killSwitch_hint": {
+    "message": "Если туннель упал — блокировать трафик браузера, а не пускать напрямую"
+  },
+  "set_notifications": {
+    "message": "Уведомления"
+  },
+  "set_badge": {
+    "message": "Значок на кнопке"
+  },
+  "set_theme": {
+    "message": "Тема"
+  },
+  "set_webrtcProtection": {
+    "message": "Блокировать утечки WebRTC"
+  },
+  "set_webrtcProtection_hint": {
+    "message": "WebRTC может раскрыть настоящий IP в обход прокси; пока подключено, непроксируемый UDP отключается"
+  },
+  "set_disablePrediction": {
+    "message": "Отключить предзагрузку DNS"
+  },
+  "set_disablePrediction_hint": {
+    "message": "Браузер не будет резолвить ссылки через DNS провайдера"
+  },
+  "set_pingMode": {
+    "message": "Проверка по умолчанию"
+  },
+  "set_pingMode_hint": {
+    "message": "Реальная задержка делает HTTP-запрос через сервер и показывает, работает ли он на самом деле"
+  },
+  "set_delayTestUrl": {
+    "message": "URL для проверки"
+  },
+  "set_delayTimeoutMs": {
+    "message": "Таймаут, мс"
+  },
+  "set_mux_enabled": {
+    "message": "Включить Mux"
+  },
+  "set_mux_enabled_hint": {
+    "message": "Не применяется вместе с XTLS Vision и Hysteria2"
+  },
+  "set_mux_concurrency": {
+    "message": "Потоков (concurrency)"
+  },
+  "set_fragment_enabled": {
+    "message": "Фрагментировать TLS ClientHello"
+  },
+  "set_fragment_enabled_hint": {
+    "message": "Может помочь против DPI; для REALITY обычно не нужно"
+  },
+  "set_fragment_packets": {
+    "message": "Пакеты"
+  },
+  "set_fragment_length": {
+    "message": "Длина"
+  },
+  "set_fragment_interval": {
+    "message": "Интервал, мс"
+  },
+  "set_dns_remote": {
+    "message": "Удалённый DNS"
+  },
+  "set_dns_remote_hint": {
+    "message": "Используется Xray для IP-правил; идёт через прокси"
+  },
+  "set_dns_direct": {
+    "message": "Прямой DNS (для российских доменов)"
+  },
+  "set_dns_direct_hint": {
+    "message": "localhost — системный DNS"
+  },
+  "set_dns_queryStrategy": {
+    "message": "Стратегия запросов"
+  },
+  "set_subscriptionUserAgent": {
+    "message": "User-Agent по умолчанию"
+  },
+  "set_subscriptionViaProxy": {
+    "message": "Обновлять подписки через прокси"
+  },
+  "set_subscriptionViaProxy_hint": {
+    "message": "Если выключено, прокси используется только когда прямой запрос не прошёл"
+  },
+  "set_geoSource": {
+    "message": "Источник"
+  },
+  "set_geoipUrl": {
+    "message": "URL geoip.dat"
+  },
+  "set_geositeUrl": {
+    "message": "URL geosite.dat"
+  },
+  "set_geoAutoUpdateDays": {
+    "message": "Автообновление, дней"
+  },
+  "set_geoAutoUpdateDays_hint": {
+    "message": "0 — никогда"
+  },
+  "set_logLevel": {
+    "message": "Уровень журнала"
+  },
+  "set_accessLog": {
+    "message": "Журнал соединений"
+  },
+  "set_accessLog_hint": {
+    "message": "Записывать каждое соединение (много записей)"
+  },
+  "opt_status": {
+    "message": "ON / OFF"
+  },
+  "opt_speed": {
+    "message": "Скорость загрузки"
+  },
+  "opt_none": {
+    "message": "Ничего"
+  },
+  "opt_auto": {
+    "message": "Системная"
+  },
+  "opt_dark": {
+    "message": "Тёмная"
+  },
+  "opt_light": {
+    "message": "Светлая"
+  },
+  "opt_real": {
+    "message": "Реальная задержка"
+  },
+  "opt_tcp": {
+    "message": "TCP-пинг"
+  },
+  "opt_runetfreedom": {
+    "message": "runetfreedom (списки РФ)"
+  },
+  "opt_loyalsoldier": {
+    "message": "Loyalsoldier"
+  },
+  "opt_v2fly": {
+    "message": "v2fly"
+  },
+  "opt_custom": {
+    "message": "Свои адреса"
+  }
+}

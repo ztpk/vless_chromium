@@ -1,0 +1,247 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>VLESS Chromium</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="sidebar">
+        <div class="side-brand">
+          <img src="../icons/icon-48.png" alt="" />
+          <div>
+            <div class="side-title">VLESS Chromium</div>
+            <div id="side-status" class="side-status"></div>
+          </div>
+        </div>
+        <button id="side-power" class="btn primary side-power" data-icon="power"></button>
+        <div class="nav">
+          <a href="#servers" data-page="servers" data-icon="server"><span data-i18n="navServers"></span></a>
+          <a href="#subscriptions" data-page="subscriptions" data-icon="link"><span data-i18n="navSubscriptions"></span></a>
+          <a href="#routing" data-page="routing" data-icon="route"><span data-i18n="navRouting"></span></a>
+          <a href="#settings" data-page="settings" data-icon="sliders"><span data-i18n="navSettings"></span></a>
+          <a href="#logs" data-page="logs" data-icon="terminal"><span data-i18n="navLogs"></span></a>
+          <a href="#host" data-page="host" data-icon="cpu"><span data-i18n="navHost"></span></a>
+          <a href="#backup" data-page="backup" data-icon="archive"><span data-i18n="navBackup"></span></a>
+        </div>
+        <div class="side-foot faint" id="side-foot"></div>
+      </nav>
+
+      <main class="content">
+        <div id="global-banner" class="banner" hidden></div>
+
+        <!-- Servers -->
+        <section class="page" id="page-servers">
+          <div class="page-head">
+            <h1 data-i18n="navServers"></h1>
+            <div class="spacer"></div>
+            <div class="toolbar">
+              <button class="btn" id="srv-import" data-icon="plus"><span data-i18n="import"></span></button>
+              <button class="btn" id="srv-paste" data-icon="clipboard"><span data-i18n="importClipboard"></span></button>
+              <button class="btn" id="srv-qr-file" data-icon="image"><span data-i18n="qrFromImage"></span></button>
+              <button class="btn" id="srv-add" data-icon="edit"><span data-i18n="addManually"></span></button>
+              <input type="file" id="qr-file" accept="image/*" hidden />
+            </div>
+          </div>
+          <div class="list-tools">
+            <input id="srv-search" type="search" data-i18n-placeholder="searchServers" />
+            <div class="segmented ping-mode" id="ping-mode">
+              <button data-mode="real" data-i18n="pingReal"></button>
+              <button data-mode="tcp" data-i18n="pingTcp"></button>
+            </div>
+            <button class="btn" id="srv-ping" data-icon="zap"><span data-i18n="pingAll"></span></button>
+            <button class="btn" id="srv-sort" data-icon="sort"><span data-i18n="sortByPing"></span></button>
+            <button class="btn" id="srv-best" data-icon="check"><span data-i18n="selectFastest"></span></button>
+            <button class="btn danger" id="srv-delete-selected" data-icon="trash" hidden><span data-i18n="deleteSelected"></span></button>
+          </div>
+          <div id="srv-groups"></div>
+          <div id="srv-empty" class="empty-state" hidden>
+            <div class="empty-icon" data-icon="server"></div>
+            <h3 data-i18n="noServers"></h3>
+            <p class="muted" data-i18n="noServersHint"></p>
+          </div>
+        </section>
+
+        <!-- Subscriptions -->
+        <section class="page" id="page-subscriptions" hidden>
+          <div class="page-head">
+            <h1 data-i18n="navSubscriptions"></h1>
+            <div class="spacer"></div>
+            <button class="btn" id="sub-update-all" data-icon="refresh"><span data-i18n="updateAll"></span></button>
+          </div>
+          <form id="sub-add" class="card pad add-sub">
+            <input id="sub-url" type="url" required data-i18n-placeholder="subscriptionUrlPlaceholder" />
+            <input id="sub-name" type="text" data-i18n-placeholder="subscriptionNameOptional" />
+            <button class="btn primary" type="submit" data-icon="plus"><span data-i18n="add"></span></button>
+          </form>
+          <div id="sub-list" class="sub-list"></div>
+        </section>
+
+        <!-- Routing -->
+        <section class="page" id="page-routing" hidden>
+          <div class="page-head"><h1 data-i18n="navRouting"></h1></div>
+          <div class="mode-cards" id="mode-cards">
+            <label class="mode-card" data-mode="global">
+              <input type="radio" name="mode" value="global" />
+              <div class="mode-title" data-i18n="modeGlobal"></div>
+              <div class="mode-desc" data-i18n="modeGlobalDesc"></div>
+            </label>
+            <label class="mode-card" data-mode="bypass_ru">
+              <input type="radio" name="mode" value="bypass_ru" />
+              <div class="mode-title" data-i18n="modeBypassRu"></div>
+              <div class="mode-desc" data-i18n="modeBypassRuDesc"></div>
+            </label>
+            <label class="mode-card" data-mode="blocked_ru">
+              <input type="radio" name="mode" value="blocked_ru" />
+              <div class="mode-title" data-i18n="modeBlockedRu"></div>
+              <div class="mode-desc" data-i18n="modeBlockedRuDesc"></div>
+            </label>
+            <label class="mode-card" data-mode="custom">
+              <input type="radio" name="mode" value="custom" />
+              <div class="mode-title" data-i18n="modeCustom"></div>
+              <div class="mode-desc" data-i18n="modeCustomDesc"></div>
+            </label>
+          </div>
+
+          <div class="card pad stack">
+            <div class="setting">
+              <div class="grow"><div data-i18n="bypassLan"></div><div class="hint" data-i18n="bypassLanHint"></div></div>
+              <label class="switch"><input type="checkbox" id="rt-bypassLan" /><span class="slider"></span></label>
+            </div>
+            <div class="setting">
+              <div class="grow"><div data-i18n="blockAds"></div><div class="hint" data-i18n="blockAdsHint"></div></div>
+              <label class="switch"><input type="checkbox" id="rt-blockAds" /><span class="slider"></span></label>
+            </div>
+            <div class="setting" id="rt-customDefault-row">
+              <div class="grow"><div data-i18n="customDefault"></div><div class="hint" data-i18n="customDefaultHint"></div></div>
+              <select id="rt-customDefault" class="narrow">
+                <option value="proxy" data-i18n="outProxy"></option>
+                <option value="direct" data-i18n="outDirect"></option>
+              </select>
+            </div>
+            <div class="setting">
+              <div class="grow"><div data-i18n="domainStrategy"></div><div class="hint" data-i18n="domainStrategyHint"></div></div>
+              <select id="rt-domainStrategy" class="narrow">
+                <option value="auto" data-i18n="auto"></option>
+                <option value="AsIs">AsIs</option>
+                <option value="IPIfNonMatch">IPIfNonMatch</option>
+                <option value="IPOnDemand">IPOnDemand</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lists">
+            <label class="field card pad">
+              <b data-i18n="proxyDomains"></b>
+              <span class="hint" data-i18n="proxyDomainsHint"></span>
+              <textarea id="rt-proxyDomains" rows="8" spellcheck="false" placeholder="youtube.com&#10;geosite:google&#10;keyword:openai"></textarea>
+            </label>
+            <label class="field card pad">
+              <b data-i18n="bypassDomains"></b>
+              <span class="hint" data-i18n="bypassDomainsHint"></span>
+              <textarea id="rt-bypassDomains" rows="8" spellcheck="false" placeholder="sberbank.ru&#10;gosuslugi.ru&#10;192.168.0.0/16"></textarea>
+            </label>
+            <label class="field card pad">
+              <b data-i18n="blockDomains"></b>
+              <span class="hint" data-i18n="blockDomainsHint"></span>
+              <textarea id="rt-blockDomains" rows="8" spellcheck="false" placeholder="doubleclick.net&#10;geosite:category-ads-all"></textarea>
+            </label>
+          </div>
+
+          <div class="card pad stack">
+            <div class="row">
+              <h2 class="grow" data-i18n="customRules"></h2>
+              <button class="btn" id="rule-add" data-icon="plus"><span data-i18n="addRule"></span></button>
+            </div>
+            <p class="hint" data-i18n="customRulesHint"></p>
+            <div id="rules"></div>
+          </div>
+
+          <div class="card pad stack">
+            <div class="row">
+              <h2 class="grow" data-i18n="geoFiles"></h2>
+              <button class="btn" id="geo-update" data-icon="refresh"><span data-i18n="geoUpdate"></span></button>
+            </div>
+            <p class="hint" data-i18n="geoFilesHint"></p>
+            <div id="geo-info" class="muted"></div>
+          </div>
+          <div class="save-row">
+            <span class="faint" id="rt-saved"></span>
+            <button class="btn primary" id="rt-save" data-icon="check"><span data-i18n="save"></span></button>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="page-settings" hidden>
+          <div class="page-head"><h1 data-i18n="navSettings"></h1></div>
+          <form id="settings-form" class="settings-grid"></form>
+        </section>
+
+        <!-- Logs -->
+        <section class="page" id="page-logs" hidden>
+          <div class="page-head">
+            <h1 data-i18n="navLogs"></h1>
+            <div class="spacer"></div>
+            <input id="log-filter" type="search" class="narrow-search" data-i18n-placeholder="filter" />
+            <button class="btn" id="log-pause" data-icon="pause"><span data-i18n="pause"></span></button>
+            <button class="btn" id="log-copy" data-icon="copy"><span data-i18n="copy"></span></button>
+            <button class="btn" id="log-clear" data-icon="trash"><span data-i18n="clear"></span></button>
+          </div>
+          <div id="log-view" class="log-view mono"></div>
+        </section>
+
+        <!-- Host -->
+        <section class="page" id="page-host" hidden>
+          <div class="page-head">
+            <h1 data-i18n="navHost"></h1>
+            <div class="spacer"></div>
+            <button class="btn" id="host-check" data-icon="refresh"><span data-i18n="checkAgain"></span></button>
+          </div>
+          <div id="welcome" class="banner info" hidden>
+            <div>
+              <b data-i18n="welcomeTitle"></b>
+              <div data-i18n="welcomeText"></div>
+            </div>
+          </div>
+          <div id="host-status" class="card pad"></div>
+          <div class="card pad stack">
+            <h2 data-i18n="hostWhyTitle"></h2>
+            <p class="muted" data-i18n="hostWhy"></p>
+            <h2 data-i18n="hostInstallTitle"></h2>
+            <ol class="steps">
+              <li><span data-i18n="hostStep1"></span> <a id="host-download" target="_blank" rel="noopener" href="https://github.com/ztpk/vless_chromium/releases/latest">GitHub Releases</a></li>
+              <li id="host-step2"></li>
+              <li data-i18n="hostStep3"></li>
+            </ol>
+            <div id="host-cmd"></div>
+            <p class="hint" id="host-ext-id"></p>
+          </div>
+        </section>
+
+        <!-- Backup -->
+        <section class="page" id="page-backup" hidden>
+          <div class="page-head"><h1 data-i18n="navBackup"></h1></div>
+          <div class="card pad stack">
+            <p class="muted" data-i18n="backupHint"></p>
+            <div class="row">
+              <button class="btn primary" id="backup-export" data-icon="download"><span data-i18n="exportBackup"></span></button>
+              <button class="btn" id="backup-import" data-icon="upload"><span data-i18n="importBackup"></span></button>
+              <input type="file" id="backup-file" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <div class="card pad stack">
+            <h2 data-i18n="exportLinks"></h2>
+            <p class="hint" data-i18n="exportLinksHint"></p>
+            <div class="row"><button class="btn" id="links-copy" data-icon="copy"><span data-i18n="copyAllLinks"></span></button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

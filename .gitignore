@@ -1,0 +1,7 @@
+dist/
+node_modules/
+host/testdata/generated/
+host/host
+host/vless-chromium-host*
+*.exe
+.DS_Store

@@ -1,0 +1,938 @@
+{
+  "extName": {
+    "message": "VLESS Chromium — VLESS / REALITY proxy"
+  },
+  "extDescription": {
+    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks and Hysteria2 in the browser via a local Xray-core helper. Subscriptions, routing, ping tests."
+  },
+  "cmdToggle": {
+    "message": "Connect / disconnect"
+  },
+  "statusConnected": {
+    "message": "Connected"
+  },
+  "statusDisconnected": {
+    "message": "Not connected"
+  },
+  "statusConnecting": {
+    "message": "Connecting…"
+  },
+  "statusReconnecting": {
+    "message": "Reconnecting…"
+  },
+  "statusError": {
+    "message": "Error"
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "notifyErrorTitle": {
+    "message": "VLESS Chromium: error"
+  },
+  "errHostMissing": {
+    "message": "The helper app (native host) is not installed. It runs Xray-core, which the browser cannot do by itself."
+  },
+  "warnProxyConflict": {
+    "message": "Another extension controls the browser proxy. Disable it, otherwise this extension's settings are ignored."
+  },
+  "warnProxyPolicy": {
+    "message": "Proxy settings are locked by a browser policy."
+  },
+  "errGeoUnknown": {
+    "message": "No download URL for $1"
+  },
+  "errGeoFailed": {
+    "message": "Failed to download geo files: $1"
+  },
+  "errNoServer": {
+    "message": "Add a server first"
+  },
+  "errNothingToImport": {
+    "message": "No supported links found"
+  },
+  "errBadUrl": {
+    "message": "Enter an http(s) subscription URL"
+  },
+  "errEmptySubscription": {
+    "message": "The subscription contains no supported servers"
+  },
+  "errBadBackup": {
+    "message": "This is not a VLESS Chromium backup file"
+  },
+  "menuSiteProxy": {
+    "message": "Always open this site through the proxy"
+  },
+  "menuSiteDirect": {
+    "message": "Never proxy this site (direct)"
+  },
+  "menuSiteAuto": {
+    "message": "Use routing rules for this site"
+  },
+  "menuScanQr": {
+    "message": "Scan QR code on this page"
+  },
+  "menuToggle": {
+    "message": "Connect / disconnect"
+  },
+  "menuPingAll": {
+    "message": "Test all servers"
+  },
+  "menuUpdateSubs": {
+    "message": "Update subscriptions"
+  },
+  "qrImported": {
+    "message": "Imported from QR: $1"
+  },
+  "qrNothing": {
+    "message": "No QR code with a config was found"
+  },
+  "pingTimeout": {
+    "message": "timeout"
+  },
+  "pingFail": {
+    "message": "error"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "never": {
+    "message": "never"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "confirmTitle": {
+    "message": "Confirm"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "routingMode": {
+    "message": "Routing"
+  },
+  "modeGlobalShort": {
+    "message": "All"
+  },
+  "modeBypassRuShort": {
+    "message": "Except RU"
+  },
+  "modeBlockedRuShort": {
+    "message": "Blocked"
+  },
+  "modeCustomShort": {
+    "message": "Custom"
+  },
+  "siteAuto": {
+    "message": "By rules"
+  },
+  "siteProxy": {
+    "message": "Proxy"
+  },
+  "siteDirect": {
+    "message": "Direct"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "servers": {
+    "message": "Servers"
+  },
+  "importClipboard": {
+    "message": "Import from clipboard"
+  },
+  "scanQrTab": {
+    "message": "Scan QR code on the current tab"
+  },
+  "sortByPing": {
+    "message": "Sort by ping"
+  },
+  "pingAll": {
+    "message": "Test all"
+  },
+  "searchServers": {
+    "message": "Search servers"
+  },
+  "noServers": {
+    "message": "No servers yet"
+  },
+  "openManager": {
+    "message": "Open manager"
+  },
+  "installHelper": {
+    "message": "Install helper"
+  },
+  "addServer": {
+    "message": "Add server"
+  },
+  "geoDownloading": {
+    "message": "Downloading geoip/geosite files…"
+  },
+  "chooseServer": {
+    "message": "Choose a server"
+  },
+  "noServersShort": {
+    "message": "No servers — add one"
+  },
+  "manualServers": {
+    "message": "Added manually"
+  },
+  "clipboardEmpty": {
+    "message": "The clipboard is empty"
+  },
+  "importedN": {
+    "message": "Imported: $1"
+  },
+  "siteRuleSaved": {
+    "message": "Rule for this site saved"
+  },
+  "navServers": {
+    "message": "Servers"
+  },
+  "navSubscriptions": {
+    "message": "Subscriptions"
+  },
+  "navRouting": {
+    "message": "Routing"
+  },
+  "navSettings": {
+    "message": "Settings"
+  },
+  "navLogs": {
+    "message": "Logs"
+  },
+  "navHost": {
+    "message": "Helper app"
+  },
+  "navBackup": {
+    "message": "Backup"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "qrFromImage": {
+    "message": "QR from image"
+  },
+  "addManually": {
+    "message": "Add manually"
+  },
+  "pingReal": {
+    "message": "Real delay"
+  },
+  "pingTcp": {
+    "message": "TCP ping"
+  },
+  "selectFastest": {
+    "message": "Pick fastest"
+  },
+  "deleteSelected": {
+    "message": "Delete selected"
+  },
+  "noServersHint": {
+    "message": "Paste vless:// links or a subscription URL with “Import”, scan a QR code, or add a server manually."
+  },
+  "updateAll": {
+    "message": "Update all"
+  },
+  "subscriptionUrlPlaceholder": {
+    "message": "Subscription URL (https://…)"
+  },
+  "subscriptionNameOptional": {
+    "message": "Name (optional)"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "modeGlobal": {
+    "message": "Everything through the proxy"
+  },
+  "modeGlobalDesc": {
+    "message": "All browser traffic goes through the server, except local addresses and your “never proxy” list."
+  },
+  "modeBypassRu": {
+    "message": "All except Russia"
+  },
+  "modeBypassRuDesc": {
+    "message": "Russian sites and IPs (geosite:category-ru, .ru/.рф, geoip:ru) go direct, everything else through the proxy."
+  },
+  "modeBlockedRu": {
+    "message": "Only blocked sites"
+  },
+  "modeBlockedRuDesc": {
+    "message": "Only sites blocked in Russia (geosite:ru-blocked, geoip:ru-blocked) go through the proxy, the rest go direct."
+  },
+  "modeCustom": {
+    "message": "Custom rules"
+  },
+  "modeCustomDesc": {
+    "message": "Only your lists and rules below, with a default route of your choice."
+  },
+  "bypassLan": {
+    "message": "Bypass local network"
+  },
+  "bypassLanHint": {
+    "message": "localhost, 192.168.x.x, 10.x.x.x, *.local, *.lan go direct"
+  },
+  "blockAds": {
+    "message": "Block ads"
+  },
+  "blockAdsHint": {
+    "message": "Uses geosite:category-ads-all"
+  },
+  "customDefault": {
+    "message": "Default route"
+  },
+  "customDefaultHint": {
+    "message": "Where traffic that matches no rule goes"
+  },
+  "outProxy": {
+    "message": "Proxy"
+  },
+  "outDirect": {
+    "message": "Direct"
+  },
+  "outBlock": {
+    "message": "Block"
+  },
+  "domainStrategy": {
+    "message": "Domain strategy"
+  },
+  "domainStrategyHint": {
+    "message": "“Auto” resolves domains only when IP rules (geoip) need it"
+  },
+  "auto": {
+    "message": "Auto"
+  },
+  "proxyDomains": {
+    "message": "Always through the proxy"
+  },
+  "proxyDomainsHint": {
+    "message": "One per line: example.com (with subdomains), full:, keyword:, regexp:, geosite:, IP/CIDR, geoip:"
+  },
+  "bypassDomains": {
+    "message": "Never through the proxy"
+  },
+  "bypassDomainsHint": {
+    "message": "These sites open directly, bypassing Xray entirely"
+  },
+  "blockDomains": {
+    "message": "Block"
+  },
+  "blockDomainsHint": {
+    "message": "Connections to these addresses are dropped"
+  },
+  "customRules": {
+    "message": "Custom rules"
+  },
+  "addRule": {
+    "message": "Add rule"
+  },
+  "customRulesHint": {
+    "message": "Rules are checked top to bottom before the preset; the first match wins."
+  },
+  "geoFiles": {
+    "message": "Geo files"
+  },
+  "geoUpdate": {
+    "message": "Update"
+  },
+  "geoFilesHint": {
+    "message": "geoip.dat / geosite.dat are needed for the “except Russia”, “blocked only”, ad-block presets and geosite:/geoip: entries. They are downloaded automatically."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "filter": {
+    "message": "Filter"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "checkAgain": {
+    "message": "Check again"
+  },
+  "welcomeTitle": {
+    "message": "Welcome! One more step:"
+  },
+  "welcomeText": {
+    "message": "install the small helper app below, then add your server (vless:// link or subscription) and press Connect."
+  },
+  "hostWhyTitle": {
+    "message": "Why is a helper needed?"
+  },
+  "hostWhy": {
+    "message": "Browser extensions cannot open raw network connections, so VLESS/REALITY (uTLS fingerprints, X25519) cannot run inside the browser. The helper embeds the official Xray-core, starts only when the extension asks and serves a local SOCKS5 proxy on 127.0.0.1. It does not run in the background when the browser is closed."
+  },
+  "hostInstallTitle": {
+    "message": "Installation"
+  },
+  "hostStep1": {
+    "message": "Download the helper for your system:"
+  },
+  "hostStep2Win": {
+    "message": "Run $1 — it installs itself and registers in Chrome, Edge, Brave, Yandex, Vivaldi, Opera."
+  },
+  "hostStep2WinId": {
+    "message": "Run this command in cmd (this extension has a non-standard ID):"
+  },
+  "hostStep2Unix": {
+    "message": "Run in a terminal (file $1):"
+  },
+  "hostStep3": {
+    "message": "Press “Check again” (restart the browser if it is still not found)."
+  },
+  "hostMacIntel": {
+    "message": "Intel Mac: use the darwin-amd64 file instead."
+  },
+  "extensionId": {
+    "message": "Extension ID"
+  },
+  "hostInstalled": {
+    "message": "Helper is installed"
+  },
+  "hostNotInstalled": {
+    "message": "Helper is not installed"
+  },
+  "hostVersion": {
+    "message": "Helper version"
+  },
+  "platform": {
+    "message": "Platform"
+  },
+  "dataFolder": {
+    "message": "Data folder"
+  },
+  "backupHint": {
+    "message": "Saves servers, subscriptions, routing and settings to a JSON file. The file contains your keys — keep it private."
+  },
+  "exportBackup": {
+    "message": "Export"
+  },
+  "importBackup": {
+    "message": "Restore"
+  },
+  "confirmRestore": {
+    "message": "Replace all current servers, subscriptions and settings with the backup?"
+  },
+  "exportLinks": {
+    "message": "Share links"
+  },
+  "exportLinksHint": {
+    "message": "Copies all servers as vless:// / vmess:// / trojan:// … links (compatible with v2rayN, v2rayNG, v2RayTun, Hiddify, Happ)."
+  },
+  "copyAllLinks": {
+    "message": "Copy all links"
+  },
+  "selectAll": {
+    "message": "Select all"
+  },
+  "ping": {
+    "message": "Test"
+  },
+  "update": {
+    "message": "Update"
+  },
+  "connectTo": {
+    "message": "Connect to this server"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "share": {
+    "message": "Share"
+  },
+  "showConfig": {
+    "message": "Xray config"
+  },
+  "duplicate": {
+    "message": "Duplicate"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "confirmDeleteServers": {
+    "message": "Delete servers: $1?"
+  },
+  "deleted": {
+    "message": "Deleted"
+  },
+  "subscriptionAdded": {
+    "message": "Subscription added, servers: $1"
+  },
+  "importErrors": {
+    "message": "Skipped lines: $1"
+  },
+  "importPreview": {
+    "message": "Recognised: $1, errors: $2"
+  },
+  "importHint": {
+    "message": "Paste links (vless://, vmess://, trojan://, ss://, hysteria2://), a base64 list, Xray JSON, or a subscription URL."
+  },
+  "secGeneral": {
+    "message": "General"
+  },
+  "secTransport": {
+    "message": "Transport"
+  },
+  "secSecurity": {
+    "message": "Security"
+  },
+  "fieldName": {
+    "message": "Name"
+  },
+  "fieldProtocol": {
+    "message": "Protocol"
+  },
+  "fieldAddress": {
+    "message": "Address"
+  },
+  "fieldPort": {
+    "message": "Port"
+  },
+  "fieldUuid": {
+    "message": "UUID (id)"
+  },
+  "fieldFlow": {
+    "message": "Flow"
+  },
+  "fieldEncryption": {
+    "message": "Encryption"
+  },
+  "fieldCipher": {
+    "message": "Cipher"
+  },
+  "fieldAlterId": {
+    "message": "alterId"
+  },
+  "fieldPassword": {
+    "message": "Password"
+  },
+  "fieldMethod": {
+    "message": "Method"
+  },
+  "fieldAuth": {
+    "message": "Password (auth)"
+  },
+  "fieldObfs": {
+    "message": "Obfuscation"
+  },
+  "fieldObfsPassword": {
+    "message": "Obfuscation password"
+  },
+  "fieldCustomConfig": {
+    "message": "Xray JSON"
+  },
+  "customConfigHint": {
+    "message": "A full Xray config (its inbounds are replaced with the extension's) or a single outbound object."
+  },
+  "fieldNetwork": {
+    "message": "Network (type)"
+  },
+  "fieldHeaderType": {
+    "message": "Header type"
+  },
+  "fieldHost": {
+    "message": "Host"
+  },
+  "fieldPath": {
+    "message": "Path"
+  },
+  "fieldServiceName": {
+    "message": "serviceName"
+  },
+  "fieldGrpcMode": {
+    "message": "gRPC mode"
+  },
+  "fieldAuthority": {
+    "message": "authority"
+  },
+  "fieldXhttpMode": {
+    "message": "XHTTP mode"
+  },
+  "fieldXhttpExtra": {
+    "message": "XHTTP extra (JSON)"
+  },
+  "fieldSeed": {
+    "message": "Seed"
+  },
+  "fieldSecurity": {
+    "message": "Security"
+  },
+  "fieldSni": {
+    "message": "SNI (serverName)"
+  },
+  "fieldFingerprint": {
+    "message": "Fingerprint (fp)"
+  },
+  "fieldPublicKey": {
+    "message": "Public key (pbk)"
+  },
+  "fieldShortId": {
+    "message": "Short ID (sid)"
+  },
+  "fieldSpiderX": {
+    "message": "SpiderX (spx)"
+  },
+  "fieldMldsa65": {
+    "message": "ML-DSA-65 verify key (pqv)"
+  },
+  "fieldAlpn": {
+    "message": "ALPN"
+  },
+  "fieldPinned": {
+    "message": "Pinned cert SHA-256 (pcs)"
+  },
+  "fieldPinnedHint": {
+    "message": "Replaces the removed “allowInsecure” for self-signed certificates"
+  },
+  "fieldVerifyName": {
+    "message": "Verify cert by name (vcn)"
+  },
+  "fieldEch": {
+    "message": "ECH config list"
+  },
+  "editServer": {
+    "message": "Edit server"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "unsaved": {
+    "message": "Unsaved changes"
+  },
+  "copyLink": {
+    "message": "Copy link"
+  },
+  "qrUnavailable": {
+    "message": "QR code is unavailable"
+  },
+  "pingFirst": {
+    "message": "Test the servers first"
+  },
+  "selected": {
+    "message": "Selected"
+  },
+  "updating": {
+    "message": "Updating…"
+  },
+  "subscriptionUpdated": {
+    "message": "“$1” updated: $2 servers"
+  },
+  "noSubscriptions": {
+    "message": "No subscriptions. Add your provider's subscription URL above."
+  },
+  "serversCount": {
+    "message": "Servers"
+  },
+  "updated": {
+    "message": "Updated"
+  },
+  "traffic": {
+    "message": "Traffic"
+  },
+  "expires": {
+    "message": "Expires"
+  },
+  "autoUpdate": {
+    "message": "Auto-update"
+  },
+  "everyNHours": {
+    "message": "every $1 h"
+  },
+  "off": {
+    "message": "off"
+  },
+  "lastError": {
+    "message": "Last error"
+  },
+  "support": {
+    "message": "Support"
+  },
+  "website": {
+    "message": "Website"
+  },
+  "confirmDeleteSub": {
+    "message": "Delete subscription “$1” and its servers?"
+  },
+  "editSubscription": {
+    "message": "Edit subscription"
+  },
+  "uaHint": {
+    "message": "Some providers return a different format depending on the client"
+  },
+  "intervalHours": {
+    "message": "Update interval, hours"
+  },
+  "intervalHint": {
+    "message": "0 = as the provider suggests (or 12 h)"
+  },
+  "updateFailed": {
+    "message": "Update failed"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "noRules": {
+    "message": "No custom rules"
+  },
+  "ruleName": {
+    "message": "Rule name"
+  },
+  "any": {
+    "message": "Any"
+  },
+  "moveUp": {
+    "message": "Move up"
+  },
+  "moveDown": {
+    "message": "Move down"
+  },
+  "ruleDomains": {
+    "message": "Domains"
+  },
+  "ruleIps": {
+    "message": "IP / CIDR / geoip"
+  },
+  "rulePort": {
+    "message": "Port"
+  },
+  "ruleNetwork": {
+    "message": "Network"
+  },
+  "geoSource": {
+    "message": "Source"
+  },
+  "geoNone": {
+    "message": "Not downloaded yet (they will be downloaded when needed)"
+  },
+  "secConnection": {
+    "message": "Connection"
+  },
+  "secBehavior": {
+    "message": "Behaviour"
+  },
+  "secPrivacy": {
+    "message": "Leak protection"
+  },
+  "secTesting": {
+    "message": "Server tests"
+  },
+  "secMux": {
+    "message": "Multiplexing (Mux)"
+  },
+  "secFragment": {
+    "message": "TLS fragmentation"
+  },
+  "secDns": {
+    "message": "DNS"
+  },
+  "secSubscriptions": {
+    "message": "Subscriptions"
+  },
+  "secGeo": {
+    "message": "Geo files"
+  },
+  "secLogs": {
+    "message": "Logging"
+  },
+  "set_socksPort": {
+    "message": "Local SOCKS5 port"
+  },
+  "set_socksPort_hint": {
+    "message": "The browser connects to Xray on 127.0.0.1 at this port"
+  },
+  "set_httpPort": {
+    "message": "Local HTTP proxy port"
+  },
+  "set_httpPort_hint": {
+    "message": "0 = off. Lets other programs use the tunnel while the browser is open"
+  },
+  "set_allowLan": {
+    "message": "Allow connections from LAN"
+  },
+  "set_allowLan_hint": {
+    "message": "Listen on 0.0.0.0 so other devices can use the proxy"
+  },
+  "set_udp": {
+    "message": "UDP over SOCKS"
+  },
+  "set_sniffing": {
+    "message": "Sniffing"
+  },
+  "set_sniffing_hint": {
+    "message": "Detect domains in TLS/HTTP/QUIC for routing"
+  },
+  "set_autoConnect": {
+    "message": "Connect on browser start"
+  },
+  "set_autoConnect_hint": {
+    "message": "If the connection was on when the browser was closed"
+  },
+  "set_autoReconnect": {
+    "message": "Reconnect automatically"
+  },
+  "set_killSwitch": {
+    "message": "Kill switch"
+  },
+  "set_killSwitch_hint": {
+    "message": "If the tunnel drops, block browser traffic instead of going direct"
+  },
+  "set_notifications": {
+    "message": "Notifications"
+  },
+  "set_badge": {
+    "message": "Toolbar badge"
+  },
+  "set_theme": {
+    "message": "Theme"
+  },
+  "set_webrtcProtection": {
+    "message": "Block WebRTC leaks"
+  },
+  "set_webrtcProtection_hint": {
+    "message": "WebRTC can reveal your real IP past the proxy; non-proxied UDP is disabled while connected"
+  },
+  "set_disablePrediction": {
+    "message": "Disable DNS prefetching"
+  },
+  "set_disablePrediction_hint": {
+    "message": "Prevents the browser from resolving links through your ISP's DNS"
+  },
+  "set_pingMode": {
+    "message": "Default test"
+  },
+  "set_pingMode_hint": {
+    "message": "Real delay makes an HTTP request through the server — it shows whether the server really works"
+  },
+  "set_delayTestUrl": {
+    "message": "Test URL"
+  },
+  "set_delayTimeoutMs": {
+    "message": "Timeout, ms"
+  },
+  "set_mux_enabled": {
+    "message": "Enable Mux"
+  },
+  "set_mux_enabled_hint": {
+    "message": "Not used together with XTLS Vision or Hysteria2"
+  },
+  "set_mux_concurrency": {
+    "message": "Concurrency"
+  },
+  "set_fragment_enabled": {
+    "message": "Fragment TLS ClientHello"
+  },
+  "set_fragment_enabled_hint": {
+    "message": "May help against DPI; usually not needed for REALITY"
+  },
+  "set_fragment_packets": {
+    "message": "Packets"
+  },
+  "set_fragment_length": {
+    "message": "Length"
+  },
+  "set_fragment_interval": {
+    "message": "Interval, ms"
+  },
+  "set_dns_remote": {
+    "message": "Remote DNS"
+  },
+  "set_dns_remote_hint": {
+    "message": "Used by Xray for IP rules; goes through the proxy"
+  },
+  "set_dns_direct": {
+    "message": "Direct DNS (for Russian domains)"
+  },
+  "set_dns_direct_hint": {
+    "message": "localhost = system DNS"
+  },
+  "set_dns_queryStrategy": {
+    "message": "Query strategy"
+  },
+  "set_subscriptionUserAgent": {
+    "message": "Default User-Agent"
+  },
+  "set_subscriptionViaProxy": {
+    "message": "Update subscriptions through the proxy"
+  },
+  "set_subscriptionViaProxy_hint": {
+    "message": "When off, the proxy is used only if a direct request fails"
+  },
+  "set_geoSource": {
+    "message": "Source"
+  },
+  "set_geoipUrl": {
+    "message": "geoip.dat URL"
+  },
+  "set_geositeUrl": {
+    "message": "geosite.dat URL"
+  },
+  "set_geoAutoUpdateDays": {
+    "message": "Auto-update, days"
+  },
+  "set_geoAutoUpdateDays_hint": {
+    "message": "0 = never"
+  },
+  "set_logLevel": {
+    "message": "Log level"
+  },
+  "set_accessLog": {
+    "message": "Access log"
+  },
+  "set_accessLog_hint": {
+    "message": "Logs every connection (verbose)"
+  },
+  "opt_status": {
+    "message": "ON / OFF"
+  },
+  "opt_speed": {
+    "message": "Download speed"
+  },
+  "opt_none": {
+    "message": "Nothing"
+  },
+  "opt_auto": {
+    "message": "System"
+  },
+  "opt_dark": {
+    "message": "Dark"
+  },
+  "opt_light": {
+    "message": "Light"
+  },
+  "opt_real": {
+    "message": "Real delay"
+  },
+  "opt_tcp": {
+    "message": "TCP ping"
+  },
+  "opt_runetfreedom": {
+    "message": "runetfreedom (RU lists)"
+  },
+  "opt_loyalsoldier": {
+    "message": "Loyalsoldier"
+  },
+  "opt_v2fly": {
+    "message": "v2fly"
+  },
+  "opt_custom": {
+    "message": "Custom URLs"
+  }
+}
