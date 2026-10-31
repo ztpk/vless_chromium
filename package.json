@@ -1,0 +1,17 @@
+{
+  "name": "vless-chromium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chromium extension + native host (Xray-core) for VLESS/REALITY proxies",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "gen-configs": "node tests/gen-configs.mjs",
+    "test:go": "node tests/gen-configs.mjs && cd host && go test ./...",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "build": "scripts/build.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark light" />
+    <title>VLESS Chromium</title>
+    <link rel="stylesheet" href="../ui/common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Main view -->
+      <section id="view-main" class="view">
+        <header class="top">
+          <img src="../icons/icon-32.png" alt="" class="logo" />
+          <div class="brand">VLESS Chromium</div>
+          <div class="spacer"></div>
+          <button class="btn icon ghost small" id="btn-options" data-icon="settings" data-i18n-title="settings"></button>
+        </header>
+
+        <div id="banner" class="banner" hidden></div>
+
+        <div class="hero">
+          <button id="power" class="power" aria-label="Connect">
+            <span class="ring"></span>
+            <span class="power-core"></span>
+          </button>
+          <div class="state-line">
+            <span id="state-text" class="state-text"></span>
+            <span id="timer" class="timer mono"></span>
+          </div>
+          <div class="speeds">
+            <div class="speed">
+              <span class="speed-label" data-icon="arrowDown"></span>
+              <div>
+                <div id="down-rate" class="speed-value">0 B/s</div>
+                <div id="down-total" class="speed-total faint">0 B</div>
+              </div>
+            </div>
+            <div class="speed">
+              <span class="speed-label up" data-icon="arrowUp"></span>
+              <div>
+                <div id="up-rate" class="speed-value">0 B/s</div>
+                <div id="up-total" class="speed-total faint">0 B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="server-card" class="server-card card">
+          <div class="server-main">
+            <div id="server-name" class="server-name ellipsis"></div>
+            <div id="server-tags" class="server-tags"></div>
+          </div>
+          <div id="server-ping" class="ping none">—</div>
+          <span class="chev" data-icon="chevronRight"></span>
+        </button>
+
+        <div class="section">
+          <div class="section-title" data-i18n="routingMode"></div>
+          <div id="mode" class="segmented">
+            <button data-mode="global" data-i18n="modeGlobalShort"></button>
+            <button data-mode="bypass_ru" data-i18n="modeBypassRuShort"></button>
+            <button data-mode="blocked_ru" data-i18n="modeBlockedRuShort"></button>
+            <button data-mode="custom" data-i18n="modeCustomShort"></button>
+          </div>
+        </div>
+
+        <div class="section" id="site-section" hidden>
+          <div class="section-title row">
+            <img id="site-favicon" class="favicon" alt="" />
+            <span id="site-host" class="ellipsis grow"></span>
+          </div>
+          <div id="site-rule" class="segmented">
+            <button data-rule="auto" data-i18n="siteAuto"></button>
+            <button data-rule="proxy" class="proxy" data-i18n="siteProxy"></button>
+            <button data-rule="direct" class="direct" data-i18n="siteDirect"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Server list view -->
+      <section id="view-servers" class="view" hidden>
+        <header class="top">
+          <button class="btn icon ghost small" id="btn-back" data-icon="chevronLeft" data-i18n-title="back"></button>
+          <div class="brand" data-i18n="servers"></div>
+          <div class="spacer"></div>
+          <button class="btn icon ghost small" id="btn-paste" data-icon="clipboard" data-i18n-title="importClipboard"></button>
+          <button class="btn icon ghost small" id="btn-scan" data-icon="qr" data-i18n-title="scanQrTab"></button>
+          <button class="btn icon ghost small" id="btn-sort" data-icon="sort" data-i18n-title="sortByPing"></button>
+          <button class="btn icon ghost small" id="btn-ping" data-icon="zap" data-i18n-title="pingAll"></button>
+        </header>
+        <div class="search-wrap">
+          <input id="search" type="search" data-i18n-placeholder="searchServers" />
+        </div>
+        <div id="server-list" class="server-list"></div>
+        <div id="empty" class="empty" hidden>
+          <p data-i18n="noServers"></p>
+          <button class="btn primary" id="btn-empty-paste" data-icon="clipboard" data-i18n="importClipboard"></button>
+          <button class="btn" id="btn-empty-options" data-i18n="openManager"></button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

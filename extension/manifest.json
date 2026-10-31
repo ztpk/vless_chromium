@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "VLESS Chromium",
+  "description": "__MSG_extDescription__",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk3B999mth/DAR5kICqY98fM+ddDf1SGAUJbQ1spIXL9pTGEAyeDqV2ZDxDOxEi5CgnhBHj2OzfciOMNNumk35XQJXfiivW6LOyNcHdBC8jOJyWSuWNKhWboAKhu/Wtm3vbuhnBl0vt1nix4X8J63L1T68NNcgr7gslcCuO8JQ2//flQHzGaqUwnl5pX2SrmNoXJNQAfYKeYkqSuc1GJWq8HFJTVrbsQsCgQ7ZiQYMw54pWvHEnLd4mc/0BIiS8aRz5lHLdiU9sN4NXWD3h8E9vWy4MTAQFdgMmmzmt9TfiK1p0+jX6FhUgQ353bZn723ryf90Pvn6eu/595yLikyjwIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "VLESS Chromium",
+    "default_icon": {
+      "16": "icons/icon-off-16.png",
+      "32": "icons/icon-off-32.png",
+      "48": "icons/icon-off-48.png",
+      "128": "icons/icon-off-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "proxy",
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "contextMenus",
+    "notifications",
+    "privacy",
+    "activeTab",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "commands": {
+    "toggle-connection": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "__MSG_cmdToggle__"
+    }
+  },
+  "incognito": "spanning"
+}
