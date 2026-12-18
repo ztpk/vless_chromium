@@ -2,7 +2,7 @@
 
 import { DEFAULT_SETTINGS, DEFAULT_ROUTING, DEFAULT_STATE, mergeDefaults } from './defaults.js';
 
-const KEYS = ['servers', 'subscriptions', 'settings', 'routing', 'state', 'pings'];
+const KEYS = ['servers', 'subscriptions', 'settings', 'routing', 'state', 'pings', 'update'];
 
 export async function loadAll() {
   const d = await chrome.storage.local.get(KEYS);
@@ -13,6 +13,7 @@ export async function loadAll() {
     routing: mergeDefaults(DEFAULT_ROUTING, d.routing),
     state: mergeDefaults(DEFAULT_STATE, d.state),
     pings: d.pings && typeof d.pings === 'object' ? d.pings : {},
+    update: d.update && typeof d.update === 'object' ? d.update : null,
   };
 }
 

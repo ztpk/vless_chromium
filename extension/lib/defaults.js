@@ -40,6 +40,7 @@ export const DEFAULT_SETTINGS = {
   autoReconnect: true,
   badge: 'status', // 'status' | 'speed' | 'none'
   notifications: true,
+  checkUpdates: true,
   geoSource: 'runetfreedom',
   geoipUrl: '',
   geositeUrl: '',

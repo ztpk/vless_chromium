@@ -12,6 +12,7 @@ import { buildPac } from './lib/pac.js';
 import { geoUrls, DEFAULT_SETTINGS, DEFAULT_ROUTING, mergeDefaults } from './lib/defaults.js';
 import { parseSubscriptionBody, parseSubscriptionHeaders, mergeSubscriptionServers } from './lib/subscription.js';
 import { uid, normalizeHost, formatBadgeRate, deepClone } from './lib/util.js';
+import { RELEASES_API_URL, UPDATE_CHECK_INTERVAL_MS, parseRelease } from './lib/update.js';
 
 const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 
@@ -784,6 +785,91 @@ async function maybeAutoUpdateGeo() {
 }
 
 // ---------------------------------------------------------------------------
+// Release update check
+
+async function currentOs() {
+  if (status.host?.os) return status.host.os;
+  try {
+    const info = await chrome.runtime.getPlatformInfo();
+    if (info?.os === 'win') return 'windows';
+    if (info?.os === 'mac') return 'darwin';
+    return info?.os || '';
+  } catch {
+    return '';
+  }
+}
+
+async function fetchLatestReleaseJson() {
+  const headers = { Accept: 'application/vnd.github+json' };
+  let directErr = null;
+  try {
+    const resp = await fetch(RELEASES_API_URL, { headers, signal: AbortSignal.timeout(10000) });
+    if (resp.status === 404) return { notFound: true };
+    if (resp.ok) return { json: await resp.json() };
+    directErr = new Error(`HTTP ${resp.status}`);
+  } catch (e) {
+    directErr = e;
+  }
+  if (status.phase === 'connected' || host.connected) {
+    try {
+      const proxy = status.phase === 'connected' ? socksUrl() : '';
+      const r = await host.request('fetch', {
+        url: RELEASES_API_URL,
+        headers,
+        proxy,
+        timeoutMs: 10000,
+      }, { timeoutMs: 15000 });
+      if (r.status === 404) return { notFound: true };
+      if (r.status >= 200 && r.status < 300) return { json: JSON.parse(r.body) };
+      throw new Error(`HTTP ${r.status}`);
+    } catch (e) {
+      throw directErr || e;
+    }
+  }
+  throw directErr || new Error('Update check failed');
+}
+
+let updateCheckInFlight = null;
+async function maybeCheckUpdate({ force = false } = {}) {
+  if (!force && !data.settings.checkUpdates) return null;
+  const lastAt = data.update?.checkedAt || 0;
+  if (!force && lastAt && Date.now() - lastAt < UPDATE_CHECK_INTERVAL_MS) return null;
+  if (updateCheckInFlight) return updateCheckInFlight;
+  updateCheckInFlight = (async () => {
+    const res = await fetchLatestReleaseJson();
+    const now = Date.now();
+    if (res.notFound) {
+      data.update = { ...(data.update || {}), checkedAt: now };
+      await save({ update: data.update });
+      return { checked: true, hasUpdate: false, noReleases: true };
+    }
+    const os = await currentOs();
+    const extVer = chrome.runtime.getManifest().version;
+    const hostVer = status.host?.version || '';
+    const rel = parseRelease(res.json, extVer, hostVer, os);
+    if (!rel) {
+      data.update = { ...(data.update || {}), checkedAt: now };
+      await save({ update: data.update });
+      return { checked: true, hasUpdate: false };
+    }
+    data.update = {
+      version: rel.version,
+      htmlUrl: rel.htmlUrl,
+      downloadUrl: rel.downloadUrl,
+      publishedAt: rel.publishedAt,
+      checkedAt: now,
+      dismissedVersion: data.update?.dismissedVersion || '',
+    };
+    await save({ update: data.update });
+    emitData(['update']);
+    return { checked: true, ...rel };
+  })().finally(() => {
+    updateCheckInFlight = null;
+  });
+  return updateCheckInFlight;
+}
+
+// ---------------------------------------------------------------------------
 // QR
 
 async function decodeQr(image) {
@@ -847,6 +933,7 @@ const handlers = {
     settings: data.settings,
     routing: data.routing,
     pings: data.pings,
+    update: data.update,
   }),
   connect: ({ serverId } = {}) => serial(() => doConnect({ serverId })),
   disconnect: () => serial(doDisconnect),
@@ -907,6 +994,13 @@ const handlers = {
     data.pings = {};
     await save({ pings: {} });
     emitData(['pings']);
+  },
+  checkUpdate: () => maybeCheckUpdate({ force: true }),
+  dismissUpdate: async ({ version } = {}) => {
+    data.update = { ...(data.update || {}), dismissedVersion: version || data.update?.version || '' };
+    await save({ update: data.update });
+    emitData(['update']);
+    return true;
   },
 };
 
@@ -1006,6 +1100,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   }
   updateAllSubscriptions({ onlyDue: true }).catch(() => {});
   maybeAutoUpdateGeo();
+  maybeCheckUpdate().catch(() => {});
 });
 
 let proxyErrorAt = 0;

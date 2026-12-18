@@ -797,6 +797,12 @@
   "set_notifications": {
     "message": "Уведомления"
   },
+  "set_checkUpdates": {
+    "message": "Проверять обновления"
+  },
+  "set_checkUpdates_hint": {
+    "message": "Раз в сутки проверять новые релизы на GitHub"
+  },
   "set_badge": {
     "message": "Значок на кнопке"
   },
@@ -934,5 +940,59 @@
   },
   "opt_custom": {
     "message": "Свои адреса"
+  },
+  "updateAvailable": {
+    "message": "Доступна новая версия $1"
+  },
+  "upToDate": {
+    "message": "Установлена актуальная версия ($1)"
+  },
+  "checkUpdates": {
+    "message": "Проверить обновления"
+  },
+  "download": {
+    "message": "Скачать"
+  },
+  "dismiss": {
+    "message": "Скрыть"
+  },
+  "extensionVersion": {
+    "message": "Версия расширения"
+  },
+  "welcomeReadyTitle": {
+    "message": "Помощник готов! Быстрая настройка"
+  },
+  "welcomeReadyText": {
+    "message": "Выберите, какие сайты пускать через прокси, и добавьте свой ключ vless:// или подписку."
+  },
+  "welcomeStepRouting": {
+    "message": "1. Как открывать сайты?"
+  },
+  "welcomeStepKey": {
+    "message": "2. Добавьте свой ключ или подписку"
+  },
+  "welcomeKeyHint": {
+    "message": "Это клиент, а не бесплатный VPN — нужен свой ключ vless:// или ссылка подписки от провайдера."
+  },
+  "recommendedRu": {
+    "message": "Для РФ"
+  },
+  "modeBypassRuShortDesc": {
+    "message": "Банки, Госуслуги, Ozon/WB открываются напрямую"
+  },
+  "modeGlobalShortDesc": {
+    "message": "Весь трафик браузера идёт через прокси"
+  },
+  "modeBlockedRuShortDesc": {
+    "message": "Прокси только для заблокированных в РФ сайтов"
+  },
+  "openServers": {
+    "message": "Открыть серверы"
+  },
+  "downloadWindowsInstaller": {
+    "message": "Скачать установщик для Windows (.exe)"
+  },
+  "hostSmartScreen": {
+    "message": "Если Windows покажет синее окно SmartScreen — нажмите «Подробнее» → «Выполнить в любом случае» (это нормально для бесплатного софта без платной подписи)."
   }
 }

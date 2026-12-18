@@ -797,6 +797,12 @@
   "set_notifications": {
     "message": "Notifications"
   },
+  "set_checkUpdates": {
+    "message": "Check for updates"
+  },
+  "set_checkUpdates_hint": {
+    "message": "Check GitHub Releases for new versions once a day"
+  },
   "set_badge": {
     "message": "Toolbar badge"
   },
@@ -934,5 +940,59 @@
   },
   "opt_custom": {
     "message": "Custom URLs"
+  },
+  "updateAvailable": {
+    "message": "New version $1 is available"
+  },
+  "upToDate": {
+    "message": "You are up to date ($1)"
+  },
+  "checkUpdates": {
+    "message": "Check updates"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "extensionVersion": {
+    "message": "Extension version"
+  },
+  "welcomeReadyTitle": {
+    "message": "Helper is ready! Quick setup"
+  },
+  "welcomeReadyText": {
+    "message": "Pick which sites should go through the proxy, then add your vless:// key or subscription."
+  },
+  "welcomeStepRouting": {
+    "message": "1. Choose routing mode"
+  },
+  "welcomeStepKey": {
+    "message": "2. Add your key or subscription"
+  },
+  "welcomeKeyHint": {
+    "message": "This is a client, not a free VPN — you need your own vless:// key or subscription link from a provider."
+  },
+  "recommendedRu": {
+    "message": "Best for RU"
+  },
+  "modeBypassRuShortDesc": {
+    "message": "Russian banks, Gosuslugi, Ozon/WB open directly"
+  },
+  "modeGlobalShortDesc": {
+    "message": "All browser traffic goes through the proxy"
+  },
+  "modeBlockedRuShortDesc": {
+    "message": "Proxy only sites blocked in Russia"
+  },
+  "openServers": {
+    "message": "Open servers"
+  },
+  "downloadWindowsInstaller": {
+    "message": "Download Windows installer (.exe)"
+  },
+  "hostSmartScreen": {
+    "message": "If Windows shows a blue SmartScreen dialog, click “More info” → “Run anyway” (normal for unsigned free open-source builds)."
   }
 }

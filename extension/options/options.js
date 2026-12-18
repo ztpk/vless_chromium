@@ -7,6 +7,7 @@ import {
 } from '../lib/links.js';
 import { formatBytes, splitLines, uid, debounce } from '../lib/util.js';
 import { GEO_SOURCES } from '../lib/defaults.js';
+import { isUpdateVisible, WINDOWS_SETUP_ASSET, WINDOWS_SETUP_URL, RELEASES_PAGE_URL } from '../lib/update.js';
 
 const $ = (id) => document.getElementById(id);
 const DEFAULT_EXTENSION_ID = 'dodglaofcfghdbelafjkjdgfehkeoikj';
@@ -14,6 +15,7 @@ const DEFAULT_EXTENSION_ID = 'dodglaofcfghdbelafjkjdgfehkeoikj';
 let state = null;
 let status = null;
 let page = 'servers';
+let showWelcome = false;
 let sortByPing = false;
 const selected = new Set();
 
@@ -34,7 +36,7 @@ async function refresh() {
 function setPage(name) {
   const pages = ['servers', 'subscriptions', 'routing', 'settings', 'logs', 'host', 'backup'];
   if (name === 'welcome') {
-    $('welcome').hidden = false;
+    showWelcome = true;
     name = 'host';
   }
   page = pages.includes(name) ? name : 'servers';
@@ -91,6 +93,7 @@ function renderSidebar() {
   banner.replaceChildren();
   let kind = '';
   let text = '';
+  let updateBanner = false;
   if (status.hostMissing || status.error?.code === 'host_missing') {
     kind = 'error';
     text = t('errHostMissing');
@@ -103,12 +106,30 @@ function renderSidebar() {
   } else if (status.busy?.kind === 'geo') {
     kind = 'info';
     text = t('geoDownloading');
+  } else if (isUpdateVisible(state.update, chrome.runtime.getManifest().version, status.host?.version)) {
+    kind = 'info';
+    text = t('updateAvailable', state.update.version);
+    updateBanner = true;
   }
   banner.hidden = !kind || (page === 'host' && kind === 'error' && status.hostMissing);
   banner.className = `banner ${kind}`;
   if (kind) {
     banner.append(h('div', { class: 'grow' }, text));
     if (status.hostMissing) banner.append(h('a', { href: '#host', class: 'btn small primary' }, t('installHelper')));
+    if (updateBanner) {
+      banner.append(
+        h('a', {
+          href: state.update.downloadUrl || state.update.htmlUrl,
+          target: '_blank',
+          rel: 'noopener',
+          class: 'btn small primary',
+        }, t('download')),
+        h('button', {
+          class: 'btn small ghost',
+          onclick: () => call('dismissUpdate', { version: state.update.version }).then(refresh),
+        }, t('dismiss')),
+      );
+    }
   }
   $('side-foot').textContent = status.host ? `host ${status.host.version} · Xray ${status.host.xrayVersion}` : `v${chrome.runtime.getManifest().version}`;
 }
@@ -861,6 +882,7 @@ const SETTINGS_SCHEMA = [
     S('autoReconnect', 'switch'),
     S('killSwitch', 'switch'),
     S('notifications', 'switch'),
+    S('checkUpdates', 'switch'),
     S('badge', 'select', { options: ['status', 'speed', 'none'] }),
     S('theme', 'select', { options: ['auto', 'dark', 'light'] }),
   ]],
@@ -1039,36 +1061,142 @@ function cmdBox(text) {
   return h('div', { class: 'cmd' }, text, h('button', { class: 'btn icon small ghost', title: t('copy'), onclick: () => copyText(text) }, icon('copy')));
 }
 
+function renderWelcome(installed, os) {
+  const el = $('welcome');
+  const shouldShow = showWelcome || (installed && state.servers.length === 0);
+  el.hidden = !shouldShow;
+  el.replaceChildren();
+  if (!shouldShow) return;
+
+  if (!installed) {
+    el.append(
+      h('h2', {}, t('welcomeTitle')),
+      h('p', { class: 'muted', style: 'margin:0' }, t('welcomeText')),
+      os === 'windows'
+        ? h('div', { class: 'welcome-actions' },
+          h('a', {
+            class: 'btn primary',
+            href: WINDOWS_SETUP_URL,
+            target: '_blank',
+            rel: 'noopener',
+          }, icon('download'), h('span', {}, t('downloadWindowsInstaller'))))
+        : null,
+    );
+    return;
+  }
+
+  const presets = [
+    { mode: 'bypass_ru', title: t('modeBypassRu'), desc: t('modeBypassRuShortDesc'), badge: t('recommendedRu') },
+    { mode: 'global', title: t('modeGlobal'), desc: t('modeGlobalShortDesc') },
+    { mode: 'blocked_ru', title: t('modeBlockedRu'), desc: t('modeBlockedRuShortDesc') },
+  ];
+  const cards = presets.map((p) => {
+    const active = state.routing.mode === p.mode;
+    return h('button', {
+      type: 'button',
+      class: `mode-card welcome-mode ${active ? 'active' : ''}`,
+      onclick: async () => {
+        try {
+          state.routing = await call('saveRouting', { patch: { mode: p.mode } });
+          routingDraft = structuredClone(state.routing);
+          toast(t('saved'), 'ok');
+          renderWelcome(installed, os);
+        } catch (err) {
+          toast(err.message, 'error');
+        }
+      },
+    },
+    h('div', { class: 'mode-title row' },
+      h('span', {}, p.title),
+      p.badge ? h('span', { class: 'chip accent' }, p.badge) : null),
+    h('div', { class: 'mode-desc' }, p.desc));
+  });
+
+  el.append(
+    h('h2', {}, t('welcomeReadyTitle')),
+    h('p', { class: 'muted', style: 'margin:0' }, t('welcomeReadyText')),
+    h('div', { class: 'welcome-step' }, t('welcomeStepRouting')),
+    h('div', { class: 'welcome-modes' }, cards),
+    h('div', { class: 'welcome-step' }, t('welcomeStepKey')),
+    h('div', { class: 'welcome-actions' },
+      h('button', {
+        class: 'btn primary',
+        onclick: async () => {
+          try {
+            const text = await readClipboard();
+            if (!text.trim()) {
+              toast(t('clipboardEmpty'), 'error');
+              return;
+            }
+            const r = await call('importText', { text });
+            if (r.added) {
+              toast(t('importedN', r.added), 'ok');
+              showWelcome = false;
+              location.hash = 'servers';
+              await refresh();
+            } else {
+              toast(r.errors?.[0]?.error || t('errNothingToImport'), 'error');
+            }
+          } catch (err) {
+            toast(err.message, 'error');
+          }
+        },
+      }, icon('clipboard'), h('span', {}, t('importClipboard'))),
+      h('button', {
+        class: 'btn',
+        onclick: () => {
+          showWelcome = false;
+          location.hash = 'servers';
+        },
+      }, icon('server'), h('span', {}, t('openServers')))),
+    h('p', { class: 'hint' }, t('welcomeKeyHint')),
+  );
+}
+
 async function renderHost() {
   const box = $('host-status');
   box.replaceChildren(h('span', { class: 'spinner' }));
   const res = await call('hostInfo');
+  const os = detectOs();
   box.replaceChildren();
+  const extVer = chrome.runtime.getManifest().version;
   if (res.installed) {
     const i = res.info;
     box.append(
       h('div', { class: 'status-pill ok' }, t('hostInstalled')),
       h('div', { class: 'kv', style: 'margin-top:12px' },
+        h('div', {}, t('extensionVersion')), h('div', {}, extVer),
         h('div', {}, t('hostVersion')), h('div', {}, i.version),
         h('div', {}, 'Xray-core'), h('div', {}, i.xrayVersion),
         h('div', {}, t('platform')), h('div', {}, `${i.os}/${i.arch}`),
         h('div', {}, t('dataFolder')), h('div', { class: 'mono' }, i.dataDir)),
     );
-    $('welcome').hidden = true;
   } else {
     box.append(h('div', { class: 'status-pill err' }, t('hostNotInstalled')), h('p', { class: 'hint', style: 'margin-top:8px' }, res.error || ''));
   }
-  const os = detectOs();
+  renderWelcome(res.installed, os);
   const id = chrome.runtime.id;
   const idArg = id !== DEFAULT_EXTENSION_ID ? ` --extension-id ${id}` : '';
   const arch = os === 'darwin' ? 'arm64' : 'amd64';
   const file = `vless-chromium-host-${os}-${arch}${os === 'windows' ? '.exe' : ''}`;
   const cmd = $('host-cmd');
   cmd.replaceChildren();
+  const dl = $('host-download');
+  $('host-smartscreen').hidden = os !== 'windows';
   if (os === 'windows') {
-    $('host-step2').textContent = idArg ? t('hostStep2WinId') : t('hostStep2Win', file);
-    if (idArg) cmd.append(cmdBox(`"%USERPROFILE%\\Downloads\\${file}" install${idArg}`));
+    if (idArg) {
+      dl.href = RELEASES_PAGE_URL;
+      dl.textContent = 'GitHub Releases';
+      $('host-step2').textContent = t('hostStep2WinId');
+      cmd.append(cmdBox(`"%USERPROFILE%\\Downloads\\${file}" install${idArg}`));
+    } else {
+      dl.href = WINDOWS_SETUP_URL;
+      dl.textContent = WINDOWS_SETUP_ASSET;
+      $('host-step2').textContent = t('hostStep2Win', WINDOWS_SETUP_ASSET);
+    }
   } else {
+    dl.href = RELEASES_PAGE_URL;
+    dl.textContent = 'GitHub Releases';
     $('host-step2').textContent = t('hostStep2Unix', file);
     const path = `~/Downloads/${file}`;
     const lines = [`chmod +x ${path}`];
@@ -1084,6 +1212,23 @@ async function renderHost() {
 }
 
 $('host-check').addEventListener('click', () => renderHost().then(refresh));
+$('host-update').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    const r = await call('checkUpdate');
+    await refresh();
+    if (r?.hasUpdate) {
+      toast(t('updateAvailable', r.version), 'ok');
+    } else {
+      toast(t('upToDate', chrome.runtime.getManifest().version), 'ok');
+    }
+  } catch (err) {
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Backup

@@ -3,6 +3,7 @@ import {
 } from '../ui/ui.js';
 import { serverTags } from '../lib/links.js';
 import { formatRate, formatBytes, formatDuration, hostFromUrl } from '../lib/util.js';
+import { isUpdateVisible } from '../lib/update.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -90,6 +91,19 @@ function renderBanner() {
   } else if (status.busy?.kind === 'geo') {
     kind = 'info';
     text = t('geoDownloading');
+  } else if (isUpdateVisible(state.update, chrome.runtime.getManifest().version, status.host?.version)) {
+    kind = 'info';
+    text = t('updateAvailable', state.update.version);
+    actions.push(
+      h('button', {
+        class: 'btn small primary',
+        onclick: () => chrome.tabs.create({ url: state.update.downloadUrl || state.update.htmlUrl }),
+      }, t('download')),
+      h('button', {
+        class: 'btn small ghost',
+        onclick: () => call('dismissUpdate', { version: state.update.version }).then(refresh),
+      }, t('dismiss')),
+    );
   }
   b.hidden = !kind;
   if (!kind) return;

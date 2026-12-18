@@ -200,14 +200,10 @@
           <div class="page-head">
             <h1 data-i18n="navHost"></h1>
             <div class="spacer"></div>
+            <button class="btn" id="host-update" data-icon="download"><span data-i18n="checkUpdates"></span></button>
             <button class="btn" id="host-check" data-icon="refresh"><span data-i18n="checkAgain"></span></button>
           </div>
-          <div id="welcome" class="banner info" hidden>
-            <div>
-              <b data-i18n="welcomeTitle"></b>
-              <div data-i18n="welcomeText"></div>
-            </div>
-          </div>
+          <div id="welcome" class="card pad welcome-card" hidden></div>
           <div id="host-status" class="card pad"></div>
           <div class="card pad stack">
             <h2 data-i18n="hostWhyTitle"></h2>
@@ -219,6 +215,7 @@
               <li data-i18n="hostStep3"></li>
             </ol>
             <div id="host-cmd"></div>
+            <p class="hint" id="host-smartscreen" hidden data-i18n="hostSmartScreen"></p>
             <p class="hint" id="host-ext-id"></p>
           </div>
         </section>

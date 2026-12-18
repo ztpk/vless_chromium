@@ -1,14 +1,116 @@
 # VLESS Chromium
 
-Расширение для браузеров на Chromium (Chrome, Edge, Brave, Яндекс, Vivaldi, Opera, Arc…), которое подключает браузер к прокси **VLESS + REALITY**, примерно как v2RayTun / v2rayN, только для браузера. Также поддерживаются XHTTP, XTLS Vision, VMess, Trojan, Shadowsocks (вкл. 2022), Hysteria2 и произвольные JSON-конфиги Xray.
+Прокси-клиент **VLESS + REALITY** прямо внутри браузера (Яндекс Браузер, Chrome, Edge, Brave, Vivaldi, Opera) — как v2RayTun или v2rayN, но работает **только в браузере**. Игры, торренты, мессенджеры и остальные программы на компьютере не затрагиваются, а когда браузер закрыт — ничего в фоне не висит.
 
-<p align="center"><img src="docs/popup.png" width="300" alt="popup"> <img src="docs/options-servers.png" width="520" alt="manager"></p>
+<p align="center">
+  <a href="https://github.com/ztpk/vless_chromium/releases/latest/download/VLESS-Chromium-Setup.exe">
+    <img src="https://img.shields.io/badge/Скачать_для_Windows-VLESS--Chromium--Setup.exe-6366f1?style=for-the-badge&logo=windows" alt="Скачать для Windows">
+  </a>
+  <a href="https://github.com/ztpk/vless_chromium/releases/latest">
+    <img src="https://img.shields.io/badge/Все_релизы_(macOS_/_Linux_/_ZIP)-GitHub_Releases-24292f?style=for-the-badge&logo=github" alt="Все релизы">
+  </a>
+</p>
 
-## Как это устроено
+> [!IMPORTANT]
+> **Это клиент, а не бесплатный VPN.** Для работы нужен свой ключ (`vless://…`, `vmess://…`, `trojan://…`, `ss://…`, `hy2://…`) или ссылка подписки от провайдера / своего сервера.
+
+<p align="center">
+  <img src="docs/popup.png" width="290" alt="Окно расширения">
+  <img src="docs/options-servers.png" width="530" alt="Список серверов">
+</p>
+
+---
+
+## Установка на Windows (3 шага, ~30 секунд)
+
+### Шаг 1. Запусти установщик
+
+Скачай и запусти [**`VLESS-Chromium-Setup.exe`**](https://github.com/ztpk/vless_chromium/releases/latest/download/VLESS-Chromium-Setup.exe). Права администратора не нужны — установщик сам поставит помощник (`Xray-core`), свежие списки сайтов РФ и файлы расширения в постоянную папку `%LOCALAPPDATA%\vless-chromium`, а в конце откроет её в Проводнике.
+
+> [!NOTE]
+> **Если Windows показала синее окно «Система Windows защитила ваш компьютер» (SmartScreen):**
+> это нормально для бесплатных open-source программ без платной цифровой подписи Microsoft. Нажми **«Подробнее»** → **«Выполнить в любом случае»**.
+
+### Шаг 2. Добавь расширение в браузер
+
+1. Открой в адресной строке браузера страницу расширений:
+   - **Яндекс Браузер:** `browser://extensions`
+   - **Chrome:** `chrome://extensions`
+   - **Edge:** `edge://extensions`
+   - **Brave:** `brave://extensions`
+2. В правом верхнем углу включи **«Режим разработчика»**.
+3. **Перетащи мышкой** папку `extension` из открывшегося окна Проводника прямо на страницу браузера *(или нажми «Загрузить распакованное расширение» и вставь путь через `Ctrl+V` — установщик уже скопировал его в буфер)*.
+
+### Шаг 3. Выбери режим и вставь ключ
+
+1. Сразу откроется приветственная страница: для РФ лучше всего выбрать **«Всё, кроме РФ»** — тогда банки, Госуслуги, Ozon, Wildberries и Яндекс продолжат открываться напрямую.
+2. Скопируй свою ссылку `vless://…` или адрес подписки, нажми **«Вставить из буфера»** (или иконку 📋 в окне расширения) и кликни большую кнопку включения. Готово!
+
+> [!TIP]
+> **Обновление:** расширение само раз в сутки проверяет новые релизы и покажет уведомление. Чтобы обновиться, просто запусти новый `VLESS-Chromium-Setup.exe` и перезапусти браузер — заново перетаскивать папку и переносить ключи не нужно.
+>
+> **Удаление:** удали расширение на странице расширений браузера, а затем удали **VLESS Chromium** через *«Параметры Windows → Приложения»* (как обычную программу).
+
+---
+
+## Установка на macOS и Linux
+
+<details>
+<summary><b>Показать инструкцию для macOS / Linux (и ручную установку на Windows)</b></summary>
+
+### macOS и Linux (одна команда)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ztpk/vless_chromium/main/scripts/install.sh | sh
+```
+
+Скрипт поставит помощник, зарегистрирует его в найденных браузерах и распакует расширение в:
+- **macOS:** `~/Library/Application Support/vless-chromium/extension`
+- **Linux:** `~/.local/share/vless-chromium/extension`
+
+Дальше открой `chrome://extensions` (или `browser://extensions`), включи **«Режим разработчика»** → **«Загрузить распакованное расширение»** и выбери папку `extension`.
+
+### Windows через PowerShell (альтернатива Setup.exe)
+
+```powershell
+irm https://raw.githubusercontent.com/ztpk/vless_chromium/main/scripts/install.ps1 | iex
+```
+
+Если после установки расширение пишет, что помощник не найден — перезапусти браузер и в разделе **«Помощник»** нажми **«Проверить снова»**.
+
+Удаление на macOS/Linux: удали расширение в браузере и выполни `vless-chromium-host uninstall --purge`.
+
+</details>
+
+---
+
+## Что умеет
+
+- **Прокси только для браузера** — не меняет системный прокси и не ломает игры/приложения.
+- **Все современные протоколы:** VLESS (REALITY / TLS / XTLS Vision / `mlkem768x25519plus` / `pqv`), XHTTP, VMess, Trojan, Shadowsocks (вкл. 2022), Hysteria2 (+ salamander) и произвольный JSON Xray.
+- **Умная маршрутизация:**
+  - **Всё, кроме РФ** — российские сайты (`.ru/.su/.рф`, банки, Госуслуги и списки [runetfreedom](https://github.com/runetfreedom/russia-v2ray-rules-dat)) идут напрямую, остальное через прокси.
+  - **Только заблокированное в РФ** — через прокси идут только заблокированные ресурсы.
+  - **Всё через прокси** — весь трафик браузера, кроме локальной сети.
+  - **Свои правила** — гибкие правила по доменам, IP, портам + блокировка рекламы.
+  - **Переключатель для текущего сайта** в 1 клик прямо в окне расширения и в контекстном меню (ПКМ).
+- **Удобный импорт:** вставка из буфера обмена, подписки с автообновлением и счётчиком трафика/срока действия, **сканирование QR-кода прямо с текущей вкладки** или из картинки.
+- **Реальная проверка скорости (Real Delay):** пингует серверы реальным HTTP-запросом, сортирует и выбирает самый быстрый.
+- **Защита от утечек:** DNS резолвится на стороне сервера (без утечек провайдеру), защита WebRTC, отключение DNS-предзагрузки, kill switch.
+- **Удобные мелочи:** скорость и трафик в реальном времени, горячая клавиша **Alt+Shift+V**, светлая/тёмная тема, уведомления об обновлениях, резервное копирование настроек, русский и английский интерфейс.
+
+---
+
+## Для разработчиков
+
+<details>
+<summary><b>Архитектура, сборка из исходников, тесты и протокол помощника</b></summary>
+
+### Как это устроено
 
 Расширение браузера не может само открыть «сырое» TCP-соединение, подделать TLS-отпечаток (uTLS) или выполнить обмен ключами X25519 для REALITY. Поэтому проект состоит из двух частей:
 
-```
+```text
 ┌──────────────── Браузер ────────────────┐        ┌──── Помощник (native host) ────┐
 │ вкладки ──► chrome.proxy (PAC-скрипт)    │ SOCKS5 │  Xray-core (встроен)           │      VLESS+REALITY
 │                │ «SOCKS5 127.0.0.1:10808»├───────►│  socks-in :10808 ─► routing ───┼────► сервер
@@ -18,142 +120,74 @@
 └──────────────────────────────────────────┘        └────────────────────────────────┘
 ```
 
-* **`extension/`** — расширение Manifest V3: интерфейс, хранение серверов и подписок, генерация конфига Xray, PAC-скрипт, защита от утечек.
-* **`host/`** — небольшой бинарник на Go со **встроенным официальным [Xray-core](https://github.com/XTLS/Xray-core)**. Браузер запускает его через Native Messaging только тогда, когда он нужен расширению. Когда браузер закрыт, помощник не работает. Никаких служб, автозапуска и прав администратора.
+* **`extension/`** — расширение Manifest V3 с фиксированным ID `dodglaofcfghdbelafjkjdgfehkeoikj` (задаётся полем `key` в `manifest.json`).
+* **`host/`** — бинарник на Go со встроенным официальным [Xray-core](https://github.com/XTLS/Xray-core). Запускается браузером через Native Messaging только по требованию.
+* **`installer/`** — скрипт Inno Setup 6 (`setup.iss`) и иконка для сборки единого Windows-установщика.
 
-## Возможности
-
-| | |
-|---|---|
-| Протоколы | VLESS (REALITY / TLS / none, XTLS Vision, VLESS encryption `mlkem768x25519plus`, REALITY `pqv` ML-DSA-65), VMess, Trojan, Shadowsocks (AEAD и 2022), Hysteria2 (+ salamander), полный JSON Xray |
-| Транспорты | RAW/TCP (+ HTTP-заголовок), XHTTP (все режимы, `extra`), WebSocket, gRPC, HTTPUpgrade, mKCP |
-| Импорт | ссылки `vless://` `vmess://` `trojan://` `ss://` `hysteria2://` `hy2://`, base64-списки, JSON-конфиги Xray (в т. ч. массивы, как у Marzban/Remnawave), буфер обмена, **QR-код с текущей вкладки** или из картинки |
-| Подписки | автообновление, `subscription-userinfo` (трафик, срок действия), `profile-title`, `profile-update-interval`, `announce`, `support-url`, свой User-Agent. Если провайдер недоступен напрямую, подписка обновляется через прокси |
-| Проверка серверов | **реальная задержка** (HTTP-запрос через сервер, как «Real delay» в v2rayN) и TCP-пинг, сортировка, выбор самого быстрого |
-| Маршрутизация | пресеты «Всё через прокси», «Всё, кроме РФ», «Только заблокированное в РФ» (geosite/geoip от [runetfreedom](https://github.com/runetfreedom/russia-v2ray-rules-dat)), «Свои правила»; списки «всегда через прокси / никогда / блокировать»; правила по доменам, IP, портам, сети; блокировка рекламы |
-| Сайты | переключатель «По правилам / Прокси / Напрямую» для текущего сайта в popup и в контекстном меню |
-| Защита | DNS резолвится на стороне сервера (только SOCKS5, без `dnsResolve` в PAC), блокировка утечек WebRTC, отключение DNS-предзагрузки, kill switch |
-| Прочее | скорость и трафик в реальном времени, таймер сессии, бейдж на кнопке, уведомления, логи Xray, горячая клавиша **Alt+Shift+V**, Mux, фрагментация TLS ClientHello, локальный HTTP-прокси и доступ из LAN для других программ, экспорт/импорт резервной копии, светлая и тёмная тема, русский и английский интерфейс |
-
-## Установка
-
-### 1. Расширение
-
-1. Скачайте `vless-chromium-extension-*.zip` со страницы [Releases](https://github.com/ztpk/vless_chromium/releases) и распакуйте его. Или просто возьмите папку `extension/` из репозитория.
-2. Откройте `chrome://extensions` (`edge://extensions`, `brave://extensions`, `browser://extensions` в Яндексе).
-3. Включите **«Режим разработчика»** → **«Загрузить распакованное расширение»** → выберите папку.
-
-У расширения фиксированный ID `dodglaofcfghdbelafjkjdgfehkeoikj`: он задаётся ключом в `manifest.json`, и помощник ожидает именно его.
-
-### 2. Помощник (native host)
-
-**Windows.** Скачайте `vless-chromium-host-windows-amd64.exe` из [Releases](https://github.com/ztpk/vless_chromium/releases) и запустите двойным щелчком. Помощник скопирует себя в `%LOCALAPPDATA%\vless-chromium` и зарегистрируется для Chrome, Chromium, Edge, Brave, Яндекс.Браузера, Vivaldi, Opera и Thorium (ключи в `HKCU`, права администратора не нужны). То же самое одной командой в PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/ztpk/vless_chromium/main/scripts/install.ps1 | iex
-```
-
-**macOS / Linux:**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/ztpk/vless_chromium/main/scripts/install.sh | sh
-```
-
-или вручную:
-
-```bash
-chmod +x vless-chromium-host-linux-amd64 && ./vless-chromium-host-linux-amd64 install
-```
-
-Файлы ставятся в `~/.local/share/vless-chromium` (Linux) или `~/Library/Application Support/vless-chromium` (macOS). Манифест кладётся в `NativeMessagingHosts` всех найденных браузеров.
-
-Если ID расширения другой (например, вы собрали своё), передайте его установщику: `install --extension-id <id>`. Для портативного браузера или отдельного профиля: `install --user-data-dir <папка профиля>`.
-
-После установки откройте в расширении раздел **«Помощник»** и нажмите **«Проверить снова»**. Если помощник не находится, перезапустите браузер.
-
-### 3. Подключение
-
-1. Скопируйте ссылку `vless://…` или адрес подписки и нажмите в popup кнопку 📋 (импорт из буфера). Можно также зайти в менеджер → «Импорт».
-2. Нажмите большую кнопку питания.
-
-## Маршрутизация
-
-| Режим | Что идёт через прокси | Нужны geo-файлы |
-|---|---|---|
-| Всё через прокси | всё, кроме LAN и списка «никогда» | нет |
-| Всё, кроме РФ | всё, кроме `geosite:category-ru`, `.ru/.su/.рф`, `geoip:ru` | да |
-| Только заблокированное | только `geosite:ru-blocked` и `geoip:ru-blocked` | да |
-| Свои правила | только ваши правила; маршрут по умолчанию — на ваш выбор | если используются `geosite:`/`geoip:` |
-
-Geo-файлы (`geoip.dat`, `geosite.dat`) помощник скачивает сам при первом использовании. Если GitHub недоступен, скачивание идёт через сам прокси. Источник (runetfreedom, Loyalsoldier, v2fly или свои адреса) и период автообновления настраиваются.
-
-Списки «никогда через прокси» обрабатывает PAC-скрипт: такие сайты вообще не попадают в Xray. Всё остальное маршрутизирует Xray: пресеты, geosite/geoip, свои правила.
-
-## Безопасность и утечки
-
-* Браузер получает прокси в виде `SOCKS5 127.0.0.1:<порт>`, поэтому имена сайтов резолвит сервер, а не ваш провайдер. PAC-скрипт не вызывает `dnsResolve()`/`isInNet()` для доменов.
-* Пока подключено, WebRTC работает в режиме `disable_non_proxied_udp` (без раскрытия реального IP), а DNS-предзагрузка отключена. После отключения всё возвращается как было.
-* **Kill switch.** Если туннель упал, трафик браузера блокируется, а не идёт напрямую.
-* Локальный SOCKS-порт слушает только `127.0.0.1`, пока вы сами не включите «Разрешить подключения из локальной сети».
-* Расширение проксирует **только браузер**. Другие программы могут пользоваться туннелем через локальный SOCKS5/HTTP-порт, пока открыт браузер.
-
-## Сборка из исходников
+### Сборка из исходников
 
 Понадобятся Go ≥ 1.26 (подтягивается автоматически через `GOTOOLCHAIN=auto`) и Node.js ≥ 20.
 
 ```bash
-scripts/build.sh                    # все платформы → dist/
+scripts/build.sh                    # все платформы + extension.zip → dist/
 scripts/build.sh linux/amd64        # одна платформа
 ```
 
-Тесты:
+Сборка Windows-установщика (требуется Inno Setup 6):
+
+```powershell
+iscc /DAppVersion=1.0.0 /DHostExe=..\dist\vless-chromium-host-windows-amd64.exe installer\setup.iss
+```
+
+### Тесты
 
 ```bash
-npm test                            # парсер ссылок, генератор конфигов, PAC, подписки, i18n
-npm run test:go                     # Go: VLESS+REALITY end-to-end в процессе + проверка всех
-                                    # сгенерированных конфигов настоящим загрузчиком Xray
-npm run test:e2e                    # настоящий Chromium: расширение + помощник + локальный
-                                    # REALITY-сервер; открывает сайт через туннель
+npm test                            # парсер ссылок, генератор конфигов, PAC, подписки, обновления, i18n
+npm run test:go                     # Go: VLESS+REALITY end-to-end в процессе + валидация конфигов Xray
+npm run test:e2e                    # настоящий Chromium: расширение + помощник + локальный REALITY-сервер
 ```
 
 Для geo-конфигов в Go-тестах задайте `XRAY_LOCATION_ASSET=<папка с geoip.dat и geosite.dat>`. Для e2e-теста с пресетами: `node tests/e2e/run.mjs --geo <папка> --shots <папка для скриншотов>`.
 
-## Структура
+### Структура и протокол
 
-```
+```text
 extension/
   manifest.json            MV3, фиксированный key → постоянный ID
-  background.js            service worker: состояние, native host, chrome.proxy, подписки, меню
+  background.js            service worker: состояние, native host, chrome.proxy, подписки, обновления
   lib/links.js             разбор и сборка share-ссылок
   lib/xray.js              генерация конфига Xray (outbounds, routing, DNS, mux, fragment)
   lib/pac.js               PAC-скрипт без DNS-утечек
   lib/subscription.js      подписки: base64/ссылки/JSON Xray, заголовки провайдера
+  lib/update.js            проверка обновлений через GitHub Releases
   lib/native.js            клиент Native Messaging (запрос/ответ, склейка сообщений > 1 МБ)
   popup/ options/ ui/      интерфейс
   _locales/{ru,en}/        переводы
 host/
-  main.go                  точка входа: режим native messaging / install / uninstall / run
+  main.go                  точка входа: native messaging / install / uninstall / run
   core.go                  запуск Xray, статистика трафика
   delay.go                 TCP-пинг и реальная задержка (через core.Dial без inbound)
   fetch.go qr.go geo.go    подписки, QR (gozxing), geo-файлы
   install*.go              регистрация в браузерах (Linux/macOS — файлы, Windows — реестр)
+  winres/winres.json       ресурсы Windows (иконка и версия для go-winres)
+installer/
+  setup.iss                Inno Setup 6 скрипт для VLESS-Chromium-Setup.exe
+  icon.ico                 многоразмерная иконка Windows
 tests/                     unit, генерация фикстур, e2e (Playwright)
-scripts/                   сборка и установщики
+scripts/                   сборка, генератор иконки и установщики
 ```
 
-### Протокол помощника
+Сообщения Native Messaging — JSON с 4-байтовой длиной: запросы `{id, cmd, params}`, ответы `{id, ok, result|error}`, события `{event, data}` (`stats`, `log`, `ping`). Для отладки конфига без браузера: `vless-chromium-host run config.json`. Для нестандартного ID расширения или портативного профиля: `vless-chromium-host install --extension-id <id> --user-data-dir <папка>`.
 
-Сообщения в формате JSON с 4-байтовой длиной (стандартный Native Messaging). Запросы `{id, cmd, params}`, ответы `{id, ok, result|error}`, события `{event, data}` (`stats` раз в секунду, `log`, `ping`). Команды: `hello`, `start`, `stop`, `status`, `validate`, `ping` (`tcp`/`real`), `cancel`, `fetch`, `qr_decode`, `qr_encode`, `geo_info`, `geo_update`, `logs`, `logs_clear`. Ответы больше 1 МБ режутся на фрагменты `{chunk:{id,index,total,data}}`.
+### Ограничения
 
-Для отладки конфига без браузера: `vless-chromium-host run config.json`.
-
-## Ограничения
-
-* Firefox не поддерживается: у него другой API прокси.
-* В Xray 26 удалены параметр `allowInsecure` и транспорт HTTP/2 (`type=h2`/`http`). Для самоподписанных сертификатов используйте `pcs` (SHA-256 сертификата), а у провайдера попросите XHTTP вместо h2. Расширение предупреждает об этом при импорте.
-* Пока работает прокси, Chrome не использует QUIC/HTTP3. Для Hysteria2 это не важно: QUIC до сервера устанавливает Xray.
+* Firefox не поддерживается (другой API прокси).
+* В Xray 26 удалены параметр `allowInsecure` и транспорт HTTP/2 (`type=h2`/`http`) — используйте `pcs` (SHA-256 сертификата) и XHTTP.
+* Пока работает прокси, Chromium не использует QUIC/HTTP3 (для Hysteria2 это не важно: QUIC до сервера устанавливает Xray).
 * Плагины Shadowsocks (SIP003) Xray не поддерживает.
 
-## Удаление
+</details>
 
-Удалите расширение на `chrome://extensions`, затем выполните `vless-chromium-host uninstall --purge` (бинарник лежит в папке данных, см. выше).
+## Лицензия
+
+[MIT](LICENSE)

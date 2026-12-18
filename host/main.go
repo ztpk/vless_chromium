@@ -25,9 +25,10 @@ import (
 	"github.com/xtls/xray-core/core"
 )
 
+var hostVersion = "1.0.0"
+
 const (
-	hostVersion = "1.0.0"
-	hostName    = "com.ztpk.vless_chromium"
+	hostName = "com.ztpk.vless_chromium"
 )
 
 // Extension ID derived from the public key in extension/manifest.json.

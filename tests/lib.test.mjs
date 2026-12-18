@@ -11,6 +11,7 @@ import {
   parseSubscriptionBody, parseSubscriptionHeaders, parseUserInfo, mergeSubscriptionServers,
 } from '../extension/lib/subscription.js';
 import { normalizeHost, b64decode, b64encode, formatBytes } from '../extension/lib/util.js';
+import { compareVersions, parseRelease, isUpdateVisible, WINDOWS_SETUP_ASSET } from '../extension/lib/update.js';
 import { LINKS, UUID, PBK } from './fixtures.mjs';
 
 const settings = () => structuredClone(DEFAULT_SETTINGS);
@@ -290,4 +291,36 @@ test('utils', () => {
   assert.equal(merged.socksPort, 1080);
   assert.equal(merged.mux.enabled, true);
   assert.equal(merged.mux.concurrency, 8);
+});
+
+test('update version comparison and release parsing', () => {
+  assert.equal(compareVersions('1.0.0', '1.0.0'), 0);
+  assert.equal(compareVersions('v1.2.0', '1.1.9'), 1);
+  assert.equal(compareVersions('1.10.0', '1.2.0'), 1);
+  assert.equal(compareVersions('1.0.0', '1.0.1'), -1);
+  assert.equal(compareVersions('1.0.0', '1.0.0-beta.1'), 1);
+
+  const release = {
+    tag_name: 'v1.2.0',
+    html_url: 'https://github.com/ztpk/vless_chromium/releases/tag/v1.2.0',
+    published_at: '2026-12-20T00:00:00Z',
+    assets: [
+      { name: 'vless-chromium-host-windows-amd64.exe', browser_download_url: 'https://example.test/host.exe' },
+      { name: WINDOWS_SETUP_ASSET, browser_download_url: 'https://example.test/VLESS-Chromium-Setup.exe' },
+    ],
+  };
+  const win = parseRelease(release, '1.0.0', '1.0.0', 'windows');
+  assert.equal(win.version, '1.2.0');
+  assert.equal(win.hasUpdate, true);
+  assert.equal(win.downloadUrl, 'https://example.test/VLESS-Chromium-Setup.exe');
+
+  const lin = parseRelease(release, '1.2.0', '1.2.0', 'linux');
+  assert.equal(lin.hasUpdate, false);
+  assert.equal(lin.downloadUrl, release.html_url);
+
+  assert.equal(parseRelease({ ...release, prerelease: true }, '1.0.0'), null);
+  assert.equal(isUpdateVisible({ version: '1.2.0', dismissedVersion: '' }, '1.0.0', '1.0.0'), true);
+  assert.equal(isUpdateVisible({ version: '1.2.0', dismissedVersion: '1.2.0' }, '1.0.0', '1.0.0'), false);
+  assert.equal(isUpdateVisible({ version: '1.2.0', dismissedVersion: '' }, '1.2.0', '1.2.0'), false);
+  assert.equal(isUpdateVisible({ version: '1.2.0', dismissedVersion: '' }, '1.2.0', '1.0.0'), true);
 });
