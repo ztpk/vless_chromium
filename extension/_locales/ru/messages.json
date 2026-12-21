@@ -3,7 +3,7 @@
     "message": "VLESS Chromium — прокси VLESS / REALITY"
   },
   "extDescription": {
-    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks и Hysteria2 прямо в браузере через локальный помощник на Xray-core. Подписки, маршрутизация, пинг."
+    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks и Hysteria2 в браузере через локальный помощник Xray-core. Маршруты и пинг."
   },
   "cmdToggle": {
     "message": "Подключить / отключить"

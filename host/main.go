@@ -25,14 +25,19 @@ import (
 	"github.com/xtls/xray-core/core"
 )
 
-var hostVersion = "1.0.1"
+var hostVersion = "1.0.2"
 
 const (
 	hostName = "com.ztpk.vless_chromium"
 )
 
-// Extension ID derived from the public key in extension/manifest.json.
-var defaultExtensionIDs = []string{"dodglaofcfghdbelafjkjdgfehkeoikj"}
+// Extension IDs allowed by default:
+//   - dodglaofcfghdbelafjkjdgfehkeoikj: unpacked/GitHub build (derived from extension/manifest.json "key")
+//   - ojoodflbgenhfhglpehnlnaonjgdbnkl: Opera Add-ons store build (Opera & Yandex Browser)
+var defaultExtensionIDs = []string{
+	"dodglaofcfghdbelafjkjdgfehkeoikj",
+	"ojoodflbgenhfhglpehnlnaonjgdbnkl",
+}
 
 func main() {
 	args := os.Args[1:]

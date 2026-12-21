@@ -3,7 +3,7 @@
     "message": "VLESS Chromium — VLESS / REALITY proxy"
   },
   "extDescription": {
-    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks and Hysteria2 in the browser via a local Xray-core helper. Subscriptions, routing, ping tests."
+    "message": "VLESS + REALITY, XHTTP, VMess, Trojan, Shadowsocks & Hysteria2 in the browser via a local Xray-core helper. Routing & ping tests."
   },
   "cmdToggle": {
     "message": "Connect / disconnect"

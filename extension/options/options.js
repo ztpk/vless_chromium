@@ -10,7 +10,10 @@ import { GEO_SOURCES } from '../lib/defaults.js';
 import { isUpdateVisible, WINDOWS_SETUP_ASSET, WINDOWS_SETUP_URL, RELEASES_PAGE_URL } from '../lib/update.js';
 
 const $ = (id) => document.getElementById(id);
-const DEFAULT_EXTENSION_ID = 'dodglaofcfghdbelafjkjdgfehkeoikj';
+const DEFAULT_EXTENSION_IDS = new Set([
+  'dodglaofcfghdbelafjkjdgfehkeoikj', // unpacked / GitHub
+  'ojoodflbgenhfhglpehnlnaonjgdbnkl', // Opera Add-ons
+]);
 
 let state = null;
 let status = null;
@@ -1176,7 +1179,7 @@ async function renderHost() {
   }
   renderWelcome(res.installed, os);
   const id = chrome.runtime.id;
-  const idArg = id !== DEFAULT_EXTENSION_ID ? ` --extension-id ${id}` : '';
+  const idArg = !DEFAULT_EXTENSION_IDS.has(id) ? ` --extension-id ${id}` : '';
   const arch = os === 'darwin' ? 'arm64' : 'amd64';
   const file = `vless-chromium-host-${os}-${arch}${os === 'windows' ? '.exe' : ''}`;
   const cmd = $('host-cmd');

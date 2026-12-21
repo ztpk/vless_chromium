@@ -1,6 +1,6 @@
 {
   "name": "vless-chromium",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Chromium extension + native host (Xray-core) for VLESS/REALITY proxies",
   "type": "module",
