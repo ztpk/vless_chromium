@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "VLESS Chromium",
   "description": "__MSG_extDescription__",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "default_locale": "en",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk3B999mth/DAR5kICqY98fM+ddDf1SGAUJbQ1spIXL9pTGEAyeDqV2ZDxDOxEi5CgnhBHj2OzfciOMNNumk35XQJXfiivW6LOyNcHdBC8jOJyWSuWNKhWboAKhu/Wtm3vbuhnBl0vt1nix4X8J63L1T68NNcgr7gslcCuO8JQ2//flQHzGaqUwnl5pX2SrmNoXJNQAfYKeYkqSuc1GJWq8HFJTVrbsQsCgQ7ZiQYMw54pWvHEnLd4mc/0BIiS8aRz5lHLdiU9sN4NXWD3h8E9vWy4MTAQFdgMmmzmt9TfiK1p0+jX6FhUgQ353bZn723ryf90Pvn6eu/595yLikyjwIDAQAB",

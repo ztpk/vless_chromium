@@ -25,7 +25,7 @@ import (
 	"github.com/xtls/xray-core/core"
 )
 
-var hostVersion = "1.0.0"
+var hostVersion = "1.0.1"
 
 const (
 	hostName = "com.ztpk.vless_chromium"

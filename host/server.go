@@ -117,6 +117,7 @@ func (s *Server) dispatch(ctx context.Context, req Request) (any, error) {
 	switch req.Cmd {
 	case "hello", "version":
 		running, startedAt := s.core.Running()
+		ports := s.core.Ports()
 		return map[string]any{
 			"version":     hostVersion,
 			"xrayVersion": core.Version(),
@@ -127,6 +128,8 @@ func (s *Server) dispatch(ctx context.Context, req Request) (any, error) {
 			"pid":         os.Getpid(),
 			"running":     running,
 			"startedAt":   unixMilli(startedAt),
+			"socksPort":   ports.Socks,
+			"httpPort":    ports.HTTP,
 			"geo":         geoInfo(),
 		}, nil
 
@@ -146,14 +149,26 @@ func (s *Server) dispatch(ctx context.Context, req Request) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		return map[string]any{"startedAt": startedAt.UnixMilli()}, nil
+		ports := s.core.Ports()
+		return map[string]any{
+			"startedAt": startedAt.UnixMilli(),
+			"socksPort": ports.Socks,
+			"httpPort":  ports.HTTP,
+		}, nil
 
 	case "stop":
 		return map[string]any{"stopped": s.core.Stop()}, nil
 
 	case "status":
 		running, startedAt := s.core.Running()
-		return map[string]any{"running": running, "startedAt": unixMilli(startedAt), "stats": s.core.Stats()}, nil
+		ports := s.core.Ports()
+		return map[string]any{
+			"running":   running,
+			"startedAt": unixMilli(startedAt),
+			"socksPort": ports.Socks,
+			"httpPort":  ports.HTTP,
+			"stats":     s.core.Stats(),
+		}, nil
 
 	case "validate":
 		p, err := decode[struct {

@@ -26,6 +26,8 @@ const status = {
   warning: null,
   serverId: null,
   startedAt: 0,
+  socksPort: 0,
+  httpPort: 0,
   stats: { up: 0, down: 0, upRate: 0, downRate: 0 },
   host: null, // hello() info
   hostMissing: false,
@@ -201,6 +203,8 @@ function handleHostEvent(event, payload) {
 function handleHostDisconnect(err, missing) {
   status.host = null;
   status.hostMissing = missing;
+  status.socksPort = 0;
+  status.httpPort = 0;
   const wasActive = ['connected', 'connecting', 'reconnecting'].includes(status.phase);
   if (wasActive && data.state.desired === 'connected') {
     addLog(`native host disconnected: ${err}`, 'error');
@@ -248,7 +252,7 @@ function scheduleIdleClose() {
 // Browser proxy & privacy
 
 async function applyBrowserProxy() {
-  const pac = buildPac(data.settings, data.routing);
+  const pac = buildPac({ ...data.settings, socksPort: activeSocksPort() }, data.routing);
   await chrome.proxy.settings.set({ value: { mode: 'pac_script', pacScript: { data: pac, mandatory: true } }, scope: 'regular' });
   const cur = await chrome.proxy.settings.get({});
   if (cur.levelOfControl === 'controlled_by_other_extensions') {
@@ -324,9 +328,9 @@ async function ensureGeoFiles(config, info) {
       // GitHub may be blocked: bootstrap through the proxy without geo rules.
       addLog(`direct download failed (${direct.message}); retrying through the proxy`, 'warn');
       const bootstrap = buildConfig(activeServer(), data.settings, { ...DEFAULT_ROUTING, bypassLan: true }).config;
-      await host.request('start', { config: bootstrap }, { timeoutMs: 20000 });
+      const bootRes = await host.request('start', { config: bootstrap }, { timeoutMs: 20000 });
       try {
-        await host.request('geo_update', { files, proxy: socksUrl() }, { timeoutMs: 10 * 60 * 1000 });
+        await host.request('geo_update', { files, proxy: socksUrl(bootRes?.socksPort) }, { timeoutMs: 10 * 60 * 1000 });
       } finally {
         await host.request('stop').catch(() => {});
       }
@@ -339,8 +343,12 @@ async function ensureGeoFiles(config, info) {
   }
 }
 
-function socksUrl() {
-  return `socks5://127.0.0.1:${Number(data.settings.socksPort) || 10808}`;
+function activeSocksPort() {
+  return status.socksPort || Number(data?.settings.socksPort) || 10808;
+}
+
+function socksUrl(port) {
+  return `socks5://127.0.0.1:${port || activeSocksPort()}`;
 }
 
 async function doConnect({ serverId, restoring = false } = {}) {
@@ -370,11 +378,21 @@ async function doConnect({ serverId, restoring = false } = {}) {
     const info = await ensureHost();
     await ensureGeoFiles(config, info);
     const json = JSON.stringify(config);
-    const running = (await host.request('status').catch(() => null))?.running;
+    const st = await host.request('status').catch(() => null);
+    const running = Boolean(st?.running);
+    const configuredSocks = Number(data.settings.socksPort) || 10808;
     if (json !== lastConfigJson || !running) {
       const res = await host.request('start', { config, statTags }, { timeoutMs: 30000 });
       status.startedAt = res.startedAt;
+      status.socksPort = res.socksPort || configuredSocks;
+      status.httpPort = res.httpPort || 0;
+      if (res.socksPort && res.socksPort !== configuredSocks) {
+        addLog(`local port ${configuredSocks} was unavailable, using ${res.socksPort}`, 'warn');
+      }
       lastConfigJson = json;
+    } else if (st?.socksPort) {
+      status.socksPort = st.socksPort;
+      status.httpPort = st.httpPort || 0;
     }
     await applyBrowserProxy();
     status.phase = 'connected';
@@ -411,6 +429,8 @@ async function doDisconnect() {
   status.phase = 'disconnected';
   status.error = null;
   status.startedAt = 0;
+  status.socksPort = 0;
+  status.httpPort = 0;
   status.stats = { up: 0, down: 0, upRate: 0, downRate: 0 };
   addLog('disconnected');
   emitStatus();

@@ -4,7 +4,7 @@
 ; browsers, copies the extension folder path to the clipboard, and opens it.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef HostExe
   #define HostExe "..\dist\vless-chromium-host-windows-amd64.exe"

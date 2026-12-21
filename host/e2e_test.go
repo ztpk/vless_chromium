@@ -355,3 +355,56 @@ func TestNativeServerProtocol(t *testing.T) {
 		t.Fatal("server did not exit on EOF")
 	}
 }
+
+func TestCoreStartPortFallback(t *testing.T) {
+	busySocks, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer busySocks.Close()
+	socksPort := busySocks.Addr().(*net.TCPAddr).Port
+
+	busyHTTP, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer busyHTTP.Close()
+	httpPort := busyHTTP.Addr().(*net.TCPAddr).Port
+
+	cfg := map[string]any{
+		"log": map[string]any{"loglevel": "warning"},
+		"inbounds": []any{
+			map[string]any{
+				"tag": "socks-in", "listen": "127.0.0.1", "port": socksPort, "protocol": "socks",
+				"settings": map[string]any{"auth": "noauth", "udp": true},
+			},
+			map[string]any{
+				"tag": "http-in", "listen": "127.0.0.1", "port": httpPort, "protocol": "http",
+				"settings": map[string]any{},
+			},
+		},
+		"outbounds": []any{
+			map[string]any{"tag": "proxy", "protocol": "freedom"},
+			map[string]any{"tag": "direct", "protocol": "freedom"},
+		},
+	}
+	raw, _ := json.Marshal(cfg)
+
+	cm := NewCoreManager(nil)
+	defer cm.Stop()
+	if _, err := cm.Start(raw, nil); err != nil {
+		t.Fatalf("Start should fall back when ports are busy: %v", err)
+	}
+	ports := cm.Ports()
+	if ports.Socks == 0 || ports.Socks == socksPort {
+		t.Fatalf("expected fallback socksPort != %d, got %d", socksPort, ports.Socks)
+	}
+	if ports.HTTP == 0 || ports.HTTP == httpPort || ports.HTTP == ports.Socks {
+		t.Fatalf("expected distinct fallback httpPort != %d, got %d", httpPort, ports.HTTP)
+	}
+	conn, err := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", ports.Socks), 2*time.Second)
+	if err != nil {
+		t.Fatalf("fallback socks port %d not reachable: %v", ports.Socks, err)
+	}
+	conn.Close()
+}

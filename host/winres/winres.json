@@ -9,7 +9,7 @@
       "0409": {
         "identity": {
           "name": "com.ztpk.vless_chromium",
-          "version": "1.0.0.0"
+          "version": "1.0.1.0"
         },
         "description": "VLESS Chromium native messaging helper (Xray-core)",
         "minimum-os": "win10",
@@ -23,19 +23,19 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "1.0.0.0",
-          "product_version": "1.0.0.0"
+          "file_version": "1.0.1.0",
+          "product_version": "1.0.1.0"
         },
         "info": {
           "0409": {
             "CompanyName": "ztpk",
             "FileDescription": "VLESS Chromium Helper (Xray-core)",
-            "FileVersion": "1.0.0",
+            "FileVersion": "1.0.1",
             "InternalName": "vless-chromium-host",
             "LegalCopyright": "Copyright (c) 2026 ztpk (MIT)",
             "OriginalFilename": "vless-chromium-host.exe",
             "ProductName": "VLESS Chromium",
-            "ProductVersion": "1.0.0"
+            "ProductVersion": "1.0.1"
           }
         }
       }
